@@ -33,14 +33,14 @@ function preview(people,overrides={}){
   return {render,tree,text};
 }
 
-test('PNG zeigt einmal je sichtbaren Namen nur den passenden Stand, alphabetisch und ohne Bits',async()=>{
+test('PNG zeigt alle Streamtage bis zum gewählten Stand, je Name einmal und ohne Bits',async()=>{
   const now=Date.now();
   const {render,text}=preview([
     [1,'Zulu',100,now],[2,'Anna',777,now],[3,'ANNA',50,now],
-    [4,null,100,now],[5,'Alt',200,now-86400001],[6,' ',50,now],[7,'Später',500,now]
+    [4,null,100,now],[5,'Alt',200,now-60*86400000],[6,' ',50,now],[7,'Später',500,now]
   ]);
   const poster=await render(state,{names:true});
-  assert.deepEqual(text.map(t=>t.label),['Danke, #Fam','Anna','Zulu']);
+  assert.deepEqual(text.map(t=>t.label),['Danke, #Fam','Alt','Anna','Zulu']);
   assert.ok(poster.height>2000);
 });
 

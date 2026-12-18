@@ -82,7 +82,9 @@ Die öffentliche Seite zeigt anfangs nur Motive, Stufen und den Verlauf ohne per
 
 Die Namenssuche führt direkt zum Anhänger. Die angezeigte Uhrzeit entspricht der Benachrichtigung in der Zeitzone Europe/Berlin. Anonyme Cheers bleiben anonym. Chattexte und Twitch-Nutzer-IDs der Cheerenden werden nicht gespeichert. Die Regie kann einzelne Namen entfernen oder alle gespeicherten Namen durch Ausschalten der Option löschen. Eine erneute Aktivierung stellt sie nicht wieder her. Aktualisierte Clients übernehmen die Änderung bei der nächsten Synchronisation.
 
-Die API gibt zu einem Cheer bis zu 24 Stunden lang Details aus. Die nächste erfolgreiche Bereinigung löscht die abgelaufenen Einzelereignisse mit Betrag, Zeit, eventuellem Namen und Hash der Zustell-ID aus der Datenbank. Auf Vercel können die Daten dadurch noch ungefähr einen weiteren Tag gespeichert bleiben, bei einem Ausfall auch länger. Die Reihenfolge der Motive, Farbvarianten und die Gesamtsumme bleiben bis zum Reset erhalten. Der Detail-Endpunkt liefert keine öffentlich cachebaren Antworten.
+Alle Cheers am aktuellen Baum bleiben bis zum manuellen Zurücksetzen gespeichert, auch wenn ihr die Aktion zwischen Streams pausiert. Die tägliche Bereinigung entfernt ausschließlich abgelaufene Regie-Sitzungen und Anmeldeversuche. Die Regie zeigt die letzten 100 Beiträge an und durchsucht bei einer Namenssuche den gesamten Baum.
+
+Öffentlich freigegebene Namen, Beträge und Zeitpunkte sind ohne Zeitlimit sichtbar. Top-Schmücker, Suche und die optionale Namensliste im PNG berücksichtigen alle weiterhin freigegebenen Beiträge. Eine Anonymisierung, das Abschalten der Namensanzeige oder das Trennen bzw. der Widerruf der Twitch-Verbindung kann Namen dauerhaft entfernen. Der Detail-Endpunkt liefert keine öffentlich cachebaren Antworten.
 
 ## Betrieb und Tests
 

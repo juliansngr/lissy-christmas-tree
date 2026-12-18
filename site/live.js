@@ -7,7 +7,7 @@
   const root=document.querySelector('.tree');
   const view=FamTree.mount(root,{interactive:!overlay});
   const fmt=n=>n.toLocaleString('de-DE');
-  const formatTime=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit'});
+  const formatTime=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
   let current=null, events=[], prices=Baum.tiers.map(t=>t.bits), active=0, timer, failures=0, busy=false;
   const privateFeed=token||preview;
   const endpoint=privateFeed?'/api/obs':'/api/baum';
@@ -140,13 +140,6 @@
       }
       failures++;
     }finally{
-      if(visiblePeople.length){
-        const valid=visiblePeople.filter(r=>r[3]>Date.now()-86400000);
-        if(valid.length!==visiblePeople.length){
-          visiblePeople=valid;
-          render(current,valid);
-        }
-      }
       busy=false;
       const pause=failures?Math.min(30000,1500*2**Math.min(5,failures-1)):privateFeed?1000:overlay?4000:9500+Math.random()*1000;
       timer=setTimeout(refresh,pause);

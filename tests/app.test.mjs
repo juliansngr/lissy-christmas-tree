@@ -7,7 +7,6 @@ import {join} from 'node:path';
 import {passwordHash,random,secret} from '../server/security.mjs';
 import {createStore,upgradeTree} from '../server/store.mjs';
 import {dispatch} from '../server/router.mjs';
-import {DAY} from '../server/events.mjs';
 import model from '../demo/modell.js';
 
 const origin='http://localhost:3417';
@@ -147,7 +146,7 @@ test('Preiswechsel, Neustart, Suche, Detailabgleich, Moderation und sicherer Res
   assert.equal((await data('admin')).totalBits,0);
 });
 
-test('Signierte Cheers, Pause, anonyme Cheers, Dubletten und Ablauf der Detaildaten',async t=>{
+test('Signierte Cheers, Pause, anonyme Cheers und Dubletten über mehrere Streamtage',async t=>{
   const {route,read,data,write,login,store}=await setup(t);
   await login();
   const callback=origin+'/api/eventsub';
@@ -173,12 +172,31 @@ test('Signierte Cheers, Pause, anonyme Cheers, Dubletten und Ablauf der Detailda
   assert.equal((await data('admin')).totalBits,2750);
   assert.equal((await data('baum')).layout.length,2);
   assert.deepEqual((await data('details')).people.map(r=>r.slice(1,3)),[['Winter',750]]);
-  await store.write((s,q)=>q('UPDATE fam_events SET stamp=$1',[Date.now()-DAY-1000]));
-  assert.equal((await data('details')).people.length,0);
+  const firstDay=Date.now()-60*86400000;
+  await store.write(async(s,q)=>{
+    await q('UPDATE fam_events SET stamp=$1',[firstDay]);
+    await q('INSERT INTO fam_access(token,expires) VALUES($1,$2)',['expired',firstDay]);
+  });
+  const before=await data('baum');
+  assert.deepEqual((await data('details')).people,[[1,'Winter',750,firstDay]]);
   assert.equal((await read('cleanup')).status,401);
   assert.equal((await read('cleanup',{authorization:'Bearer '+process.env.CRON_SECRET})).status,200);
+  assert.equal((await store.read((s,q)=>q("SELECT token FROM fam_access WHERE token='expired'"))).length,0);
+  assert.deepEqual(await data('baum'),before);
+  assert.deepEqual((await data('details')).people,[[1,'Winter',750,firstDay]]);
+  assert.equal((await data('admin')).recent.length,2);
+  assert.equal((await data('admin?search=winter')).recent[0].stamp,firstDay);
+  await write('start');
+  await cheer('doppelt',750);
+  await cheer('neuer-tag',500);
+  assert.equal((await data('admin')).totalBits,3250);
+  assert.equal((await data('baum')).layout.length,3);
+  assert.deepEqual((await data('details')).people.map(r=>r.slice(0,3)),[[1,'Winter',750],[3,'Winter',500]]);
+  await write('redact',{seq:1,epoch:before.epoch});
+  assert.deepEqual((await data('details')).people.map(r=>r[0]),[3]);
+  await write('stop');
+  await write('reset',{confirm:'RESET'});
   assert.equal((await store.read((s,q)=>q('SELECT seq FROM fam_events'))).length,0);
-  assert.equal((await data('baum')).layout.length,2);
 });
 
 test('Umstellung auf 21 Stufen behält Waschi, Zuckerstange, Spitze und Farben am alten Baum',()=>{

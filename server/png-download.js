@@ -12,9 +12,8 @@ const treePng = (() => {
     const {epoch,revision,start,people}=await response.json();
     if(epoch!==state.epoch || revision!==state.revision || start!==0)throw Error('Der Baum wurde geändert.');
     const unique=new Map();
-    const cutoff=Date.now()-86400000;
-    for(const [seq,name,,stamp] of people){
-      if(seq<1 || seq>state.layout.length || stamp<=cutoff || !name?.trim())continue;
+    for(const [seq,name] of people){
+      if(seq<1 || seq>state.layout.length || !name?.trim())continue;
       const label=name.trim().normalize('NFC');
       const key=label.toLowerCase();
       if(!unique.has(key))unique.set(key,label);

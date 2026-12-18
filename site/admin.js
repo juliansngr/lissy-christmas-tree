@@ -2,7 +2,7 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const number = new Intl.NumberFormat('de-DE');
-  const time = new Intl.DateTimeFormat('de-DE', {timeZone:'Europe/Berlin', hour:'2-digit', minute:'2-digit', second:'2-digit'});
+  const time = new Intl.DateTimeFormat('de-DE', {timeZone:'Europe/Berlin', day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit'});
   const tabs = Array.from(document.querySelectorAll('[role=tab]'));
   const callback = new URLSearchParams(location.search);
   const credentials = $('credentials').elements;
@@ -232,8 +232,8 @@
     const term = searchTerm();
     const n = state.recent.length;
     $('recent-filter').hidden = !state.names;
-    $('recent-hint').textContent = !term ? 'Letzte 24 Stunden · bis zu 100 Einträge' :
-      n >= 100 ? 'Maximal 100 Treffer. Bitte die Suche eingrenzen.' : n+' Treffer in den letzten 24 Stunden';
+    $('recent-hint').textContent = !term ? 'Die letzten 100 Cheers · Suche im gesamten Baum' :
+      n >= 100 ? 'Maximal 100 Treffer. Bitte die Suche eingrenzen.' : n+' Treffer im gesamten Baum';
     const hash = JSON.stringify([state.recent,state.names,epoch,term]);
     if (hash === previousEvents) return;
     previousEvents = hash;

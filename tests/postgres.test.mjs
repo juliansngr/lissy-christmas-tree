@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import pg from 'pg';
 import {createStore} from '../server/store.mjs';
-import {addEvent, control, details, snapshot} from '../server/events.mjs';
+import {addEvent, cleanup, control, details, recent, snapshot} from '../server/events.mjs';
 import model from '../demo/modell.js';
 
 const db=process.env.FAM_TEST_PG_URL;
@@ -61,6 +61,18 @@ test('PostgreSQL: parallele Zustellung über zwei Pools, Dubletten und Rollback'
     assert.deepEqual(await b.read(),state);
     assert.equal(await apply(b,extra),true);
     assert.equal((await a.read(details)).people.length,events.length+1);
+    const oldStamp=stamp-365*86400000;
+    await a.write(async(s,q)=>{
+      await q('UPDATE fam_events SET stamp=$1',[oldStamp]);
+      await q('UPDATE fam_events SET sender=$1 WHERE seq=1',['ErsterTag']);
+    });
+    await b.write(cleanup);
+    const retained=await a.read(details);
+    assert.equal(retained.people.length,201);
+    assert.equal(retained.people[0][3],oldStamp);
+    assert.equal((await b.read(recent)).length,100);
+    const matches=await a.read((s,q)=>recent(s,q,'ersterTag'));
+    assert.ok(matches.some(r=>r.seq===1 && r.stamp===oldStamp));
   }finally{
     try{
       await Promise.all(stores.map(s=>s.close()));

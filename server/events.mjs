@@ -2,8 +2,6 @@ import model from '../demo/modell.js';
 import {initial} from './store.mjs';
 import {digest,random,check} from './security.mjs';
 
-export const DAY=24*3600*1000;
-
 export async function addEvent(s,query,{id,stamp,name,bits},manual=false){
   if(!manual&&(!s.live || stamp<s.since))return false;
   if(!Number.isSafeInteger(bits)||bits<1||bits>2147483647||!Number.isSafeInteger(stamp)||!id)return false;
@@ -32,7 +30,7 @@ export async function details(s,q,params=new URLSearchParams()){
   const after=params.get('epoch')===s.epoch&&params.get('revision')===String(revision)?Number(params.get('after')):0;
   const start=Number.isSafeInteger(after)&&after>0&&after<=s.layout.length?after:0;
   if(!s.names)return {epoch:s.epoch,revision,start:0,people:[]};
-  const rows=await q('SELECT seq,sender,amount,stamp FROM fam_events WHERE sender IS NOT NULL AND stamp>$1 AND seq>$2 ORDER BY seq',[Date.now()-DAY,start]);
+  const rows=await q('SELECT seq,sender,amount,stamp FROM fam_events WHERE sender IS NOT NULL AND seq>$1 ORDER BY seq',[start]);
   return {epoch:s.epoch,revision,start,people:rows.map(r=>[r.seq,r.sender,r.amount,Number(r.stamp)])};
 }
 
@@ -40,10 +38,10 @@ export async function recent(s,q,filter=''){
   const search=filter.trim().toLowerCase().slice(0,32);
   if(search&&!s.names)return [];
   const rows=search
-    ? await q("SELECT seq,sender,amount,stamp,msg FROM fam_events WHERE stamp>$1 AND LOWER(sender) LIKE $2 ESCAPE '!' ORDER BY seq DESC LIMIT 100",[Date.now()-DAY,'%'+search.replace(/[!%_]/g,'!$&')+'%'])
-    : await q('SELECT seq,sender,amount,stamp,msg FROM fam_events WHERE stamp>$1 ORDER BY seq DESC LIMIT 100',[Date.now()-DAY]);
+    ? await q("SELECT seq,sender,amount,stamp,msg FROM fam_events WHERE LOWER(sender) LIKE $1 ESCAPE '!' ORDER BY seq DESC LIMIT 100",['%'+search.replace(/[!%_]/g,'!$&')+'%'])
+    : await q('SELECT seq,sender,amount,stamp,msg FROM fam_events ORDER BY seq DESC LIMIT 100');
   return rows.map(({seq,sender,amount,stamp,msg})=>({
-    seq, name:s.names&&Number(stamp)>Date.now()-DAY?sender:null, bits:amount, stamp:Number(stamp),manual:msg.startsWith('manual:')
+    seq, name:s.names?sender:null, bits:amount, stamp:Number(stamp),manual:msg.startsWith('manual:')
   }));
 }
 
@@ -100,10 +98,8 @@ export async function control(s,q,body){
   }
   return {ok:true};
 }
-export async function cleanup(s,q){
-  const now=Date.now();
-  await q('DELETE FROM fam_access WHERE expires<=$1',[now]);
-  const rows=await q('DELETE FROM fam_events WHERE stamp<=$1 RETURNING seq',[now-DAY]);
-  if(rows.length)s.revision=(s.revision||0)+1;
+// Cheers bleiben bis zum manuellen Reset erhalten, auch über Stream-Pausen hinweg.
+export async function cleanup(_s,q){
+  await q('DELETE FROM fam_access WHERE expires<=$1',[Date.now()]);
   return {ok:true};
 }
