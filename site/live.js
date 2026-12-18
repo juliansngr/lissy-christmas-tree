@@ -79,9 +79,6 @@
       if(!current||s.prices.join()!==prices.join()){
         prices=s.prices;legend();
       }
-      $('total').textContent=fmt(events.length);
-      $('total').nextElementSibling.textContent=events.length===1?'Cheer':'Cheers';
-      $('kinds').textContent=new Set(events.map(e=>e.tier.icon)).size;
       $('minimum').textContent=fmt(prices[0])+(prices[0]===1?' Bit':' Bits');
       for(const field of ['privacyLink','imprintLink']){
         $(field).hidden=!s[field];
@@ -99,6 +96,7 @@
         $('lastlabel').textContent=last.name||last.tier.name;
         $('latest').onclick=()=>select(last);
       }
+      window.BaumDialog?.update(events,{names:s.names,detailsPending,epoch:s.epoch});
     }
     current=s;
   }

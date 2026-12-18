@@ -87,6 +87,30 @@ test('Regie, Herkunftsschutz, Passwort, Nur-Lese-Link und Sitzungsende',async t=
   assert.equal((await read('admin')).status,401);
 });
 
+test('PNG-Daten und Exportmodul setzen eine aktive Regie-Sitzung voraus, auch mit OBS-Link',async t=>{
+  const {read,data,write,login}=await setup(t);
+  const paths=['export','export?module'];
+  for(const path of paths)assert.equal((await read(path)).status,401);
+  await login();
+  const admin=await data('admin');
+  const bearer={authorization:'Bearer '+new URL(admin.overlayUrl).hash.slice(1)};
+  for(const path of paths){
+    assert.equal((await read(path,bearer)).status,401);
+    const response=await read(path);
+    assert.equal(response.status,200);
+    assert.match(response.headers.get('cache-control'),/no-store/);
+  }
+  const module=await read('export?module');
+  assert.match(module.headers.get('content-type'),/javascript/);
+  assert.match(await module.text(),/export default treePng/);
+  await write('add',{bits:500,name:'Probe'});
+  const {layout,names,epoch,revision}=await data('baum');
+  assert.equal(layout.length,1);
+  assert.deepEqual(await data('export'),{layout,names,epoch,revision});
+  await write('logout');
+  for(const path of paths)assert.equal((await read(path)).status,401);
+});
+
 test('Preiswechsel, Neustart, Suche, Detailabgleich, Moderation und sicherer Reset',async t=>{
   const {data,write,login,reopen}=await setup(t);
   await login();

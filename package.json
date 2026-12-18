@@ -9,6 +9,7 @@
     "build": "node scripts/build.mjs",
     "start": "node --env-file-if-exists=.env.local scripts/start.mjs",
     "dev": "npm run start",
+    "statistik": "node --env-file-if-exists=.env.local scripts/statistik-vorschau.mjs",
     "test": "node --test tests/*.test.*",
     "setup": "node scripts/setup.mjs"
   },

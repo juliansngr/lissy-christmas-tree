@@ -23,7 +23,7 @@ export async function build(){
     await writeFile('public/'+name,data);
   }
   for(const name of await readdir('site'))await asset('site/'+name,name);
-  for (const name of ['baum.js','baum.css','fonts.css','modell.js','schmuck.js','stil.css','vorschau.js'])await asset('demo/'+name,name);
+  for (const name of ['baum.js','baum.css','fonts.css','modell.js','schmuck.js','stil.css','statistik.css','statistik.js','statistik-dialog.js','vorschau.js'])await asset('demo/'+name,name);
   await asset('demo/index.html','probe.html');
   await asset('demo/overlay.html','probe-overlay.html');
   console.log('FAM-Baum erstellt.');

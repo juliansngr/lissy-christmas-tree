@@ -3,6 +3,7 @@ import {Problem,check,secret,equal} from './security.mjs';
 import {login,logout,identify} from './auth.mjs';
 import {snapshot,control,recent,details,addEvent,cleanup} from './events.mjs';
 import {callback,webhook,twitchAction,twitchInfo} from './twitch.mjs';
+import {pngModule} from './png-module.mjs';
 
 export function appOrigin(){
   const url=process.env.APP_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL?'https://'+process.env.VERCEL_PROJECT_PRODUCTION_URL:'');
@@ -26,6 +27,12 @@ async function readAdminBody(req,origin){
 async function route(req,which,store,origin){
   const method=req.method;
   check(Number(req.headers.get('content-length')||0)<=262144,413);
+  if(which==='export'){
+    check(method==='GET',405);
+    await identify(req,store,origin);
+    if(new URL(req.url).searchParams.has('module'))return pngModule();
+    return Response.json(await store.read(({layout,names,epoch,revision=0})=>({layout,names,epoch,revision})));
+  }
   if(which==='baum'||which==='obs'||which==='details'){
     check(method==='GET',405);
     if(which==='obs'&&!equal(req.headers.get('authorization')||'','Bearer '+secret('obs-v1')))await identify(req,store,origin);

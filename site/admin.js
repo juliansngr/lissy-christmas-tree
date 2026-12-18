@@ -7,6 +7,8 @@
   const callback = new URLSearchParams(location.search);
   const credentials = $('credentials').elements;
   const manual = $('manual-form').elements;
+  const png = $('export-png'), pngNames = $('export-names'), pngHint = $('png-hint');
+  const defaultHint = pngHint.textContent;
   const prices = [];
   let state, busy = false, getting = false, revision = 0, messageTimer, searchTimer;
   let previousEvents = '', previousPrices = '', previousClient = '';
@@ -101,6 +103,9 @@
     $('auth').hidden = false;
     $('preview').removeAttribute('src');
     $('events').replaceChildren();
+    pngNames.checked = false;
+    $('export-option').hidden = true;
+    pngStatus(defaultHint);
     clearSearch();
     $('copy-text').value = '';
     $('pass').type = 'password';
@@ -156,7 +161,10 @@
       const next = await request(null,term);
       if (!next || revision !== token || term !== searchTerm()) return;
       const initial = !state;
-      if (!next.names || state?.epoch !== next.epoch) clearSearch();
+      if (!next.names || state?.epoch !== next.epoch) {
+        clearSearch();
+        pngNames.checked = false;
+      }
       state = next;
       $('auth').hidden = $('startup').hidden = $('offline').hidden = true;
       $('dashboard').hidden = false;
@@ -318,6 +326,7 @@
     $('run').querySelector('use').setAttribute('href',s.live ? '#pause' : '#play');
     for (const key of ['visible','effects','names']) $(key).checked = s[key];
     $('sender').hidden = !s.names;
+    $('export-option').hidden = !s.names;
     if (!s.names) manual.name.value = '';
     manual.bits.min = s.prices[0];
     const hash = JSON.stringify(s.prices);
@@ -343,6 +352,48 @@
   };
   $('logout').onclick = () => send('logout');
   $('copy-obs').onclick = () => copy(state.overlayUrl);
+  function pngStatus(text, tone='') {
+    pngHint.className = tone;
+    pngHint.textContent = text;
+  }
+  pngNames.onchange = () => pngStatus(defaultHint);
+  png.onclick = async () => {
+    if (!state || busy || png.disabled) return;
+    const epoch = state.epoch;
+    const names = state.names && pngNames.checked;
+    png.disabled = pngNames.disabled = true;
+    png.setAttribute('aria-busy','true');
+    png.querySelector('span').textContent = 'PNG wird erstellt …';
+    pngStatus('Aktueller Baum wird geladen …');
+    try {
+      // Auch bei bereits geladenem Modul vor jedem Download die Sitzung prüfen.
+      const response = await fetch('/api/export',{
+        credentials:'same-origin',mode:'same-origin',cache:'no-store',
+        signal:AbortSignal.timeout(12000)
+      });
+      if (response.status === 401) return signedOut('Sitzung abgelaufen. Bitte erneut anmelden.');
+      if (!response.ok) throw new Error();
+      const snapshot = await response.json();
+      if (!state) return;
+      if (typeof snapshot.layout !== 'string' || snapshot.epoch !== epoch || state.epoch !== epoch ||
+          (names && (!state.names || !snapshot.names))) {
+        pngStatus('Der Baum oder die Freigabe hat sich geändert. Bitte erneut versuchen.','error');
+        await refresh();
+        return;
+      }
+      pngStatus('Das Bild wird vorbereitet …');
+      const {default:pngExport}=await import('/api/export?module');
+      if (!state || state.epoch!==epoch || (names&&!state.names)) return;
+      await pngExport.download(snapshot,{names});
+      if (state) pngStatus('PNG-Download gestartet.','success');
+    } catch {
+      if (state) pngStatus('PNG konnte nicht erstellt werden. Bitte erneut versuchen.','error');
+    } finally {
+      png.disabled = pngNames.disabled = false;
+      png.setAttribute('aria-busy','false');
+      png.querySelector('span').textContent = 'Baum als PNG';
+    }
+  };
   $('twitch-shortcut').onclick = () => {
     tab('twitch');
     $('tab-twitch').focus();

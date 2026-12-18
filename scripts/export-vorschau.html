@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PNG-Vorschau · LissyMusic</title>
+  <link rel="icon" href="./favicon-lissy.png">
+  <link rel="stylesheet" href="./fonts.css">
+  <link rel="stylesheet" href="./baum.css">
+  <style>
+    * {box-sizing:border-box}
+    body {margin:0;background:#06182b;color:#fff9e9;font:200 14px/1.6 Sequel,sans-serif}
+    main {display:flex;align-items:center;justify-content:center;gap:4vw;padding:26px;min-height:100dvh;background:radial-gradient(ellipse at 68% 28%,#193956,transparent 58%)}
+    section {width:min(100%,360px)}
+    h1 {font:800 clamp(22px,3vw,34px)/1.2 Akira,sans-serif}
+    h1 span {display:block;color:#ffdc94;white-space:nowrap;font-size:min(7vw,32px)}
+    p {color:#b4d2ec;min-height:3em;font-size:12px}
+    a {color:#ffdc94;text-decoration:none}
+    label,button {display:block;cursor:pointer;margin:20px 0}
+    label {font-size:12px}
+    input {accent-color:#ffdc94;vertical-align:middle;width:19px;height:19px}
+    button {border-radius:26px;border:0;background:linear-gradient(120deg,#ffeeb9,#eeb454);font:500 14px Sequel,sans-serif;color:#301c07;padding:14px 22px}
+    button:disabled {opacity:.55}
+    canvas {display:block;width:100%;height:auto;border-radius:12px}
+    #poster {width:min(96%,600px,60vh);box-shadow:0 12px 70px #0005}
+    @media(max-width:740px){main{flex-direction:column;justify-content:start;padding:22px 10px}section{width:93%}h1{font-size:20px}button,label{margin:12px 0}}
+  </style>
+</head>
+<body>
+  <main>
+    <section>
+      <a href="/#statistik">← Baumstatistik</a>
+      <h1>Unser <span>#Fam-Baum</span></h1>
+      <p role="status">Die lokale Vorschau wird geladen …</p>
+      <label hidden><input type="checkbox" autocomplete="off"> Namen unter dem Baum anzeigen</label>
+      <button disabled>Baum als PNG</button>
+    </section>
+    <div id="poster"></div>
+  </main>
+  <script src="./modell.js"></script>
+  <script src="./schmuck.js"></script>
+  <script src="./baum.js"></script>
+  <script src="./export-vorschau.js"></script>
+</body>
+</html>

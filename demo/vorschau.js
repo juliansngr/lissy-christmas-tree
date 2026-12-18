@@ -36,6 +36,7 @@
     $('total').textContent = number(state.count);
     $('total').nextElementSibling.textContent = state.count===1?'Cheer':'Cheers';
     $('visible').textContent = number(state.branches.reduce((count,b)=>count+Math.min(3,b.length),state.crown.length ? 1 : 0));
+    window.BaumDialog?.update(events,{names:true,simulation:true});
     const hash = new URLSearchParams({t:minute,n:amount});
     tests.forEach(e=>hash.append('e',e.bits+','+e.sec));
     $('obs').href = obs+'#'+hash;
@@ -91,4 +92,5 @@
     });
   }
   render();
+  if(!overlay && params.has('statistik'))window.BaumDialog?.open();
 })();

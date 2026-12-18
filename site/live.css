@@ -15,9 +15,7 @@ html:not(.overlay) body.community {padding:0 clamp(22px,4vw,85px);background-col
 .community .intro>p {font-size:clamp(12px,1vw,17px);max-width:34ch;line-height:1.6;font-weight:200;color:#dfedf8;text-wrap:pretty;text-shadow:0 1px 5px #031225}
 #about :is(span,strong) {white-space:nowrap}
 #about strong {color:var(--gold);font-weight:400}
-.community .stats {margin:25px 0;gap:22px}
-.community .stats small {font-size:10px;letter-spacing:.07em}
-.community .stats strong {font-variant-numeric:tabular-nums;font-weight:550;font-size:clamp(25px,2.4vw,39px)}
+.community .open-stats {margin:22px 0 14px;width:min(100%,260px);justify-content:center;min-height:44px;font-size:12px;gap:10px}
 .community .find input {font-size:12px}
 #matches button {flex-wrap:wrap;overflow-wrap:anywhere}
 #latest {text-align:left;gap:11px;margin-top:22px;pointer-events:auto;font-weight:400;font-size:13px;max-width:95%}
@@ -82,8 +80,7 @@ dialog::backdrop {background:#001224bb;backdrop-filter:blur(9px)}
   .community main {grid-template-columns:minmax(0,1fr);row-gap:15px}
   .community h1 {font-size:min(7cqi,32px);margin-bottom:14px}
   .community .intro>p {font-size:12px;max-width:43ch}
-  .community .stats {margin:14px 0 6px}
-  .community .stats small {font-size:9px}
+  .community .open-stats {margin:16px 0 0}
   .community .find {margin-top:10px}
   .community .find input {font-size:15px}
   .catalog {padding:20px 10px 12px}

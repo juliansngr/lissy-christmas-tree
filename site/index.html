@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="./stil.css">
   <link rel="stylesheet" href="./baum.css">
   <link rel="stylesheet" href="./live.css">
+  <link rel="stylesheet" href="./statistik.css">
 </head>
 <body class="community">
   <header>
@@ -19,10 +20,7 @@
       <div class="eyebrow"><span></span> Weihnachten 2026</div>
       <h1>Der LissyMusic <em>#Fam-Baum</em></h1>
       <p id="about">Für unseren XMAS-Abriss 2026 haben wir uns etwas ganz Besonderes überlegt: Dieses Jahr schmücken wir unseren Baum gemeinsam mit euch! Für jeden Cheer ab <strong id="minimum">50 Bits</strong> könnt ihr euch an unserem <span>#Fam-Baum</span> mit einem Anhänger verewigen. Wir sind schon sehr gespannt, wie unser kleines Bäumchen nach den <span>8 Stunden</span> aussehen <span>wird &lt;3</span></p>
-      <div class="stats" aria-live="polite">
-        <div><strong id="total">–</strong><small>Cheers</small></div>
-        <div><strong id="kinds">–</strong><small>Anhänger</small></div>
-      </div>
+      <button class="open-stats" aria-haspopup="dialog" aria-controls="tree-stats">Statistiken</button>
       <div class="find" hidden>
         <label for="query">
           <svg width="19" height="19" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="9" r="6.8"/><path d="M14 14L21 21"/></svg>
@@ -63,6 +61,8 @@
   <script src="./modell.js"></script>
   <script src="./schmuck.js"></script>
   <script src="./baum.js"></script>
+  <script src="./statistik.js"></script>
+  <script src="./statistik-dialog.js"></script>
   <script src="./live.js"></script>
 </body>
 </html>

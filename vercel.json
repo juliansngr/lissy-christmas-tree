@@ -7,6 +7,11 @@
   "regions": [
     "fra1"
   ],
+  "functions": {
+    "api/export.mjs": {
+      "includeFiles": "server/png-*.js"
+    }
+  },
   "crons": [
     {
       "path": "/api/cleanup",
