@@ -49,7 +49,7 @@ svg.ornament {width:100%;height:100%;display:block;overflow:visible;pointer-even
 .fam-tree .ft-piece.ft-star .ornament {filter:drop-shadow(0 0 3px #ffb2298f)}
 .fam-tree .ft-piece.ft-snow .ornament {filter:drop-shadow(0 0 2px #85dfff)}
 .fam-tree .ft-depth-0.ft-lissy {inset:-29%}
-.fam-tree .ft-depth-0:is(.ft-dog,.ft-emote,.ft-beer) {inset:-8%}
+.fam-tree .ft-depth-0:is(.ft-dog,.ft-emote,.ft-beer,.ft-badge) {inset:-8%}
 .fam-tree .ft-depth-1 {transform:translate(-37%,-32%) scale(.59) rotate(-17deg)}
 .fam-tree .ft-depth-2 {transform:translate(37%,-24%) scale(.57) rotate(17deg)}
 .fam-tree .ft-stack[data-layers="2"] .ft-depth-0 {translate:6% 6%}

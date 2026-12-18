@@ -1,12 +1,8 @@
 html:not(.overlay) body.community {--pink:#ffb6d2;padding:0 clamp(22px,4vw,85px);background-color:#04172e}
 .community header,.wordmark,.status,.outline,.community footer,.browse,.catalog button,#latest,#variants {display:flex;align-items:center}
-.community header,.community footer {justify-content:space-between}
-.community header {padding:clamp(16px,3vh,36px) 0 0}
-.wordmark {gap:18px}
+.community header {justify-content:space-between;padding:clamp(16px,3vh,36px) 0 0}
 .wordmark img {width:clamp(98px,10vw,160px);transform:rotate(-5deg);filter:drop-shadow(0 3px 12px #fb659430)}
-.wordmark span {border-left:1px solid var(--line);padding-left:17px;font-size:10px;font-weight:500;line-height:1.55;letter-spacing:.07em;color:#ffe9f4}
 .outline {justify-content:center;gap:10px;padding:12px 17px;border-radius:30px;border:1px solid #d5f1ff40;font-size:12px;background:#08264388;font-weight:350}
-.outline svg {width:17px;height:17px}
 .status {gap:10px;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--gold)}
 .status::before {content:"";height:7px;width:7px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
 .status.on {color:var(--pink)}
@@ -19,6 +15,7 @@ html:not(.overlay) body.community {--pink:#ffb6d2;padding:0 clamp(22px,4vw,85px)
 .community h1 {font-size:clamp(30px,3.8vw,66px);text-transform:uppercase;letter-spacing:-.045em;line-height:1.04}
 .community h1 em {font-size:.92em;white-space:nowrap;letter-spacing:-.06em;display:inline-block;background:linear-gradient(180deg,#fff1f6,#ffa3ce 60%,#ff7aa1);background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #b6175377)}
 .community .intro>p {font-size:clamp(13px,1vw,17px);max-width:29ch;font-weight:200;color:#dfedf8}
+#about strong {color:var(--gold);font-weight:400;white-space:nowrap}
 .community .stats {margin:25px 0;gap:22px}
 .community .stats small {font-size:10px;letter-spacing:.07em}
 .community .stats strong {font-variant-numeric:tabular-nums;font-weight:550;font-size:clamp(25px,2.4vw,39px)}
@@ -45,10 +42,9 @@ html:not(.overlay) body.community {--pink:#ffb6d2;padding:0 clamp(22px,4vw,85px)
 .catalog button small {display:block;font-size:.92em;font-weight:300;color:var(--gold)}
 .catalog button:last-child {color:var(--gold)}
 .catalog button:last-child .ornament {filter:drop-shadow(0 0 6px #ffad478c)}
-.community footer {padding:16px 0 22px;gap:16px;font-size:11px;color:#c9dbe9;font-weight:250}
-.community footer a:first-child {color:var(--pink)}
-.regie-link {margin-left:auto}
-.community button:hover,.community a:hover,dialog a {color:var(--pink)}
+.community footer {justify-content:center;flex-wrap:wrap;padding:16px 0 22px;gap:16px;font-size:11px;color:#c9dbe9;font-weight:250;text-align:center}
+.community footer #privacy {flex:1 1 36ch;max-width:75ch;text-wrap:pretty}
+.community #twitch,.community button:hover,.community a:hover {color:var(--pink)}
 dialog {width:min(90vw,450px);text-align:center;background:linear-gradient(145deg,#102943,#05182e);border:1px solid var(--line);border-radius:24px;color:inherit;padding:32px;font-size:13px;line-height:1.7}
 dialog::backdrop {background:#001224bb;backdrop-filter:blur(9px)}
 .dismiss {position:absolute;right:8px;top:8px;font:24px Arial;width:44px;height:44px}
@@ -59,9 +55,6 @@ dialog::backdrop {background:#001224bb;backdrop-filter:blur(9px)}
 #variants {gap:8px;justify-content:center}
 #variants button {width:46px;padding:5px;border:1px solid var(--line);border-radius:50%;margin-top:16px}
 #variants button[aria-pressed=true] {border-color:var(--gold)}
-#notice {text-align:left;width:min(90vw,580px)}
-#notice p {margin:15px 0}
-#notice a {display:block}
 @media(min-width:961px) and (max-width:1230px) {
   .community main {grid-template-columns:26% 38% 36%}
   .catalog {padding:18px 11px 9px}
@@ -77,7 +70,6 @@ dialog::backdrop {background:#001224bb;backdrop-filter:blur(9px)}
   .catalog #tiers {grid-template-columns:repeat(4,minmax(0,1fr))}
   .catalog button {gap:5px;font-size:10px}
   .catalog p {font-size:12px}
-  .wordmark span {display:none}
 }
 @media(max-width:680px){
   html:not(.overlay) body.community {padding:0 4vw}
@@ -90,16 +82,13 @@ dialog::backdrop {background:#001224bb;backdrop-filter:blur(9px)}
   .community .stats small {font-size:9px}
   .community .find {margin-top:10px}
   .community .find input {font-size:15px}
-  .community .actions {gap:9px}
   .community .status {font-size:9px;letter-spacing:0}
-  .community #share {font-size:10px;padding:8px;gap:5px}
-  .community #share span {display:none}
   .catalog {padding:20px 10px 12px}
   .catalog #tiers {grid-template-columns:repeat(2,minmax(0,1fr));gap:0 7px}
   .catalog button {min-height:55px;gap:6px;font-size:clamp(9px,2.5vw,12px);overflow-wrap:anywhere}
   .catalog .ornament {width:clamp(24px,7vw,34px)}
-  .community footer {flex-wrap:wrap;justify-content:center;gap:10px 17px;font-size:10px}
-  .regie-link {margin:0}
+  .community footer {gap:10px 17px;font-size:10px}
+  .community footer #privacy {flex-basis:100%}
   #latest {margin-top:12px}
 }
 @media(max-width:400px) {

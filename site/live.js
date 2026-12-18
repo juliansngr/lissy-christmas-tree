@@ -83,15 +83,16 @@
       const kinds=new Set(events.map(e=>e.tier.icon)).size;
       $('kinds').textContent=kinds;
       $('kinds').nextElementSibling.textContent=kinds===1?'Motiv':'Motive';
-      $('about').textContent=events.length?'Wähle einen Anhänger am Baum. Wenn mehrere am selben Ast hängen, kannst du durch alle Beiträge blättern.':
-        'Unser Baum wartet auf den ersten Schmuck. Ab '+fmt(prices[0])+' Bits erscheint für jeden Cheer im Stream ein Anhänger.';
+      $('minimum').textContent=fmt(prices[0])+(prices[0]===1?' Bit':' Bits');
+      $('crown').textContent=fmt(prices.at(-1))+' Bits';
       $('twitch').hidden=!s.channel;
       if(s.channel)$('twitch').href='https://www.twitch.tv/'+encodeURIComponent(s.channel);
       for(const field of ['privacyLink','imprintLink']){
         $(field).hidden=!s[field];
         if(s[field])$(field).href=s[field];
       }
-      $('privacy').textContent=s.names?'Für freigegebene Beiträge zeigen wir den Twitch-Anzeigenamen, die Anzahl der Bits und die Zeit der Benachrichtigung in deutscher Ortszeit für maximal 24 Stunden. Anonyme Cheers bleiben anonym.':'Aktuell werden keine persönlichen Cheer-Daten veröffentlicht. Nur die Motive sind sichtbar.';
+      $('privacy').hidden=!s.names;
+      document.querySelector('footer').hidden=!(s.names||s.channel||s.privacyLink||s.imprintLink);
       document.querySelector('.find').hidden=!s.names;
       if(!s.names)$('query').value='';
       if(!$('matches').hidden)search();
@@ -163,21 +164,12 @@
     }
   }
   if(!overlay){
-    $('twitch').hidden=true;
     legend();
     $('query').oninput=search;
     $('query').onfocus=search;
     document.addEventListener('pointerdown',e=>{if(!e.target.closest('.find'))$('matches').hidden=true;});
     $('previous').onclick=()=>showMotif(active-1);
     $('next').onclick=()=>showMotif(active+1);
-    $('info').onclick=()=>$('notice').showModal();
-    $('share').onclick=async()=>{
-      try{
-        await navigator.clipboard.writeText(location.origin+'/');
-        $('share').querySelector('span').textContent='Kopiert ✓';
-        setTimeout(()=>$('share').querySelector('span').textContent='Link kopieren',2200);
-      }catch{window.prompt('Link zum Baum',location.origin+'/');}
-    };
     $('zoom').onclick=()=>{
       const large=document.body.classList.toggle('enlarged');
       $('zoom').setAttribute('aria-pressed',String(large));

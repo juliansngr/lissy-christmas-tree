@@ -12,7 +12,7 @@ test('Alle 20 Motive behalten ihre Position im gespeicherten Layout und die Stan
   const motifs = [
     [50,'snow'],[100,'bauble'],[150,'heart'],[200,'music'],[250,'star'],[300,'pink'],
     [350,'planet'],[400,'bolt'],[500,'cane'],[600,'moon'],[750,'beer'],[1000,'royal'],
-    [1500,'butterfly'],[2000,'emote'],[2500,'snowman'],[3500,'lissy'],[5000,'bell'],
+    [1500,'badge'],[2000,'emote'],[2500,'snowman'],[3500,'lissy'],[5000,'bell'],
     [7500,'dog'],[10000,'ice'],[20000,'top']
   ];
   assert.deepEqual(tiers.map(t=>[t.bits,t.icon]),motifs);
@@ -22,6 +22,8 @@ test('Alle 20 Motive behalten ihre Position im gespeicherten Layout und die Stan
     assert.equal(tierFor(t.bits-1),tiers[i-1]);
   }
   assert.equal(tierFor(50000).icon,'top');
+  assert.equal(tierFor(1500).name,'Lissy-Badge');
+  assert.equal(tierFor(7500).name,'Waschi');
 });
 
 test('Änderungen an den Schwellen beeinflussen nur neu eingestufte Cheers', () => {

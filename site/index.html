@@ -12,17 +12,14 @@
 </head>
 <body class="community">
   <header>
-    <a class="wordmark" href="/" aria-label="Lissy Startseite"><img src="./assets/lissy.png" alt="LISSY"><span>FAM<br>WEIHNACHTSSTREAM</span></a>
-    <div class="actions">
-      <span class="status" id="status" role="status">Verbinde …</span>
-      <button id="share" aria-label="Link kopieren" type="button" class="outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></svg><span>Link kopieren</span></button>
-    </div>
+    <a class="wordmark" href="https://twitch.tv/lissymusic" target="_blank" rel="noopener noreferrer" aria-label="LISSY auf Twitch"><img src="./assets/lissy.png" alt="LISSY"></a>
+    <span class="status" id="status" role="status">Verbinde …</span>
   </header>
   <main>
     <section class="intro">
       <div class="eyebrow"><span></span> Weihnachten 2026</div>
       <h1>Unser<br><em>FAM-Baum</em></h1>
-      <p id="about">Aus euren Cheers entsteht unser Weihnachtsbaum. Gemeinsam schmücken wir ihn im Stream.</p>
+      <p id="about">Mal sehen, wie voll wir den Baum in acht Stunden kriegen. Für jeden Cheer ab <strong id="minimum">50 Bits</strong> gibt’s einen Anhänger. Ab <strong id="crown">20.000 Bits</strong> kommt das goldene L obendrauf. Tippt auf einen Anhänger, um zu sehen, was noch am Zweig hängt.</p>
       <div class="stats" aria-live="polite">
         <div><strong id="total">–</strong><small>Cheers</small></div>
         <div><strong id="kinds">–</strong><small>Motive</small></div>
@@ -51,10 +48,11 @@
       <div id="tiers"></div>
     </section>
   </main>
-  <footer>
+  <footer hidden>
     <a id="twitch" hidden target="_blank" rel="noopener noreferrer">Auf Twitch ansehen ↗</a>
-    <button id="info">Über die Aktion &amp; Datenschutz</button>
-    <a class="regie-link" href="/admin">Regie</a>
+    <p id="privacy" hidden>Name, Bits und Uhrzeit bleiben bis zu 24 Stunden sichtbar. Zum Entfernen melde dich bei den Mods.</p>
+    <a id="privacyLink" hidden target="_blank" rel="noopener noreferrer">Datenschutz ↗</a>
+    <a id="imprintLink" hidden target="_blank" rel="noopener noreferrer">Impressum ↗</a>
   </footer>
   <dialog id="motif">
     <form method="dialog"><button class="dismiss" aria-label="Schließen">×</button></form>
@@ -63,16 +61,6 @@
     <p id="range"></p>
     <div id="variants"></div>
     <div class="browse"><button id="previous" class="outline" aria-label="Vorheriges Motiv">←</button><span id="where"></span><button id="next" class="outline" aria-label="Nächstes Motiv">→</button></div>
-  </dialog>
-  <dialog id="notice">
-    <form method="dialog"><button class="dismiss" aria-label="Schließen">×</button></form>
-    <h2>Unser FAM-Baum</h2>
-    <p>Pro Cheer auf Twitch erscheint der Schmuck für die höchste erreichte Stufe. Mehrere kleine Cheers werden einzeln gewertet. Auf den Ästen können mehrere Anhänger hängen. Wähle einen aus, um durch den Verlauf zu blättern.</p>
-    <p>Das goldene L bleibt auf der Spitze. Weitere Cheers dieser Stufe bringen es erneut zum Leuchten.</p>
-    <p id="privacy"></p>
-    <p>Du möchtest deinen Namen entfernen lassen? Melde dich bei der Kanalmoderation auf Twitch. Chatnachrichten werden hier nicht angezeigt.</p>
-    <a id="privacyLink" hidden target="_blank" rel="noopener noreferrer">Datenschutzerklärung ↗</a>
-    <a id="imprintLink" hidden target="_blank" rel="noopener noreferrer">Impressum ↗</a>
   </dialog>
   <script src="./modell.js"></script>
   <script src="./schmuck.js"></script>

@@ -6,8 +6,8 @@
     [200,'Musiknote','music'],[250,'Goldstern','star'],[300,'Y2K-Mix','pink'],
     [350,'Saturn','planet'],[400,'Blitz','bolt'],[500,'Zuckerstange','cane'],
     [600,'Mond','moon'],[750,'Bierkugel','beer'],[1000,'Festtagskugel','royal'],
-    [1500,'Schmetterling','butterfly'],[2000,'Emote','emote'],[2500,'Schneemann','snowman'],
-    [3500,'LISSY','lissy'],[5000,'Goldglocke','bell'],[7500,'Hunde-Kugel','dog'],
+    [1500,'Lissy-Badge','badge'],[2000,'Emote','emote'],[2500,'Schneemann','snowman'],
+    [3500,'LISSY','lissy'],[5000,'Goldglocke','bell'],[7500,'Waschi','dog'],
     [10000,'Eiskristall','ice'],[20000,'Goldenes L','top']
   ].map(([bits,name,icon],index)=>({bits,name,icon,index}));
   const tierFor = (bits,prices) => tiers.findLast(t => bits >= (prices?.[t.index]??t.bits));

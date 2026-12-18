@@ -25,16 +25,41 @@
   }
   const arms = Array.from({length:6},(_,i)=>'<path transform="rotate('+i*60+' 50 50)" d="M50 50V7M36 17L50 30L64 17"/>').join('');
   const stick = 'M26 42V31a24 24 0 0 1 48 0V89';
-  // Das Original-Sprite wird einmal geladen und in neun getrennten Ansichten gezeigt.
+  // Die acht erhaltenen Motive teilen sich das Originalbild. Ausschnitt, Größe,
+  // Fassung und Reflex sitzen für jede Silhouette an einer eigenen Position.
   const charms = [
-    ['pink0',21,31,390],['pink1',440,42,375],['pink2',858,42,380],
-    ['heart',20,445,390],['planet',418,418,418],['bolt',854,432,390],
-    ['music',11,851,382],['moon',425,842,380],['butterfly',814,829,430]
+    // ID, Bildausschnitt, Farbkanäle, Oberkante, Größe, Fassung, Glanzpunkt
+    ['pink0',21,31,390,[-.65,.82,1],10,91,19,23,45], // Eistürkis
+    ['pink1',440,42,375,[.25,-.48,1],3,98,22,32,34], // Amethyst
+    ['pink2',858,42,380,[1,.50,-.75],9,94,23,23,37], // Champagner
+    ['heart',20,445,390,[1,-.60,-.28],5,100,26,22,34], // Rubin
+    ['planet',418,418,418,[-.22,.10,1],6,97,26,37,35], // Saphir
+    ['bolt',854,432,390,[1,.08,-1],11,90,20,45,30], // Bernstein
+    ['music',11,851,382,[1,-.15,.42],9,97,24,42,33], // Rosé
+    ['moon',425,842,380,[-.76,1,.28],12,89,20,27,42] // Mint
   ];
+  function clasp(y) {
+    return '<circle cx="50" cy="7.5" r="5.6" fill="none" stroke="#743e13" stroke-width="3.6"/>'+
+      '<circle cx="50" cy="7.5" r="5.6" fill="none" stroke="url(#gold)" stroke-width="2.9"/>'+
+      '<path d="M46 11H54L58 '+(y-2)+'Q50 '+(y+2)+' 42 '+(y-2)+'Z" fill="url(#gold)" stroke="#874919" stroke-width=".7"/>'+
+      '<path d="M46 12H54M43 '+(y-3)+'Q50 '+(y-1)+' 57 '+(y-3)+'" stroke="#fff1b1" stroke-width="1.5" stroke-linecap="round" fill="none"/>';
+  }
+  function charm([id,x,y,w,rgb,top,size,cap,sx,sy]) {
+    // Weiß bleibt Weiß. Die Farbmatrix erhält die ursprünglichen Glanzlichter,
+    // Schatten und Alpha-Kanten des lackierten Motivs.
+    const matrix=rgb.map(k=>[k,.8-k,.2,0,0].join(' ')).join(' ')+' 0 0 0 1 0';
+    const filter='<filter id="enamel-'+id+'" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">'+
+      '<feColorMatrix type="matrix" values="'+matrix+'"/></filter>';
+    return filter+svg(id,
+      '<g filter="url(#enamel-'+id+')"><svg x="'+(100-size)/2+'" y="'+top+'" width="'+size+'" height="'+size+'" overflow="hidden" viewBox="'+
+      [x,y,w,w].join(' ')+'"><use href="#fam-charms"/></svg></g>'+clasp(cap)+
+      '<path transform="translate('+sx+' '+sy+')" fill="#fffef0" d="M0 -7Q.8 -.8 6 0Q.8 .8 0 7Q-.8 .8 -6 0Q-.8 -.8 0 -7"/>');
+  }
   const pictures =
     '<image id="fam-charms" href="./assets/charms.png" width="1254" height="1254"/>'+
-    charms.map(([id,x,y,w]) => svg(id,'<svg width="100" height="100" overflow="hidden" viewBox="'+
-      [x,y,w,w].join(' ')+'"><use href="#fam-charms"/></svg>')).join('')+
+    charms.map(charm).join('')+
+    svg('badge','<image href="./assets/badge.png" x="9" y="16" width="82" height="82"/>'+
+      '<circle cx="50" cy="57" r="35.5" fill="none" stroke="url(#gold)" stroke-width="2"/>'+clasp(20))+
     svg('top','<image href="./assets/lissy-gold.png" width="100" height="100"/>')+
     svg('beer','<image href="./assets/bier.png" width="100" height="100"/>')+
     svg('emote','<image href="./assets/emote.png" width="100" height="100"/>')+

@@ -28,7 +28,7 @@ Der Einrichtungsdialog fragt nach Benutzername und Passwort. Er legt den Passwor
 2. Eine eigene PostgreSQL-Datenbank in der Nähe der Functions anbinden. Die vom Anbieter gelieferte gepoolte TLS-Verbindungsadresse als `DATABASE_URL` setzen. Alternativ wird `POSTGRES_URL` erkannt. Die App legt beim ersten Zugriff die Tabellen `fam_state`, `fam_events` und `fam_access` an. Vorschau-Deployments von Produktionsdaten und -schlüsseln trennen.
 3. Die endgültige HTTPS-Adresse als `APP_URL` ohne Pfad hinterlegen, zum Beispiel `https://baum.example.org`. Eine stabile Produktionsadresse mit vercel.app funktioniert ebenfalls. Website und Endpunkte müssen für die Community bzw. Twitch erreichbar sein. Keine Weiterleitung der Callback-URL auf einen anderen Host.
 4. Über `npm run setup -- --production` ein eigenes Produktionspasswort und neue Schlüssel einrichten. Die vier Werte aus `.env.production.local` einzeln in den Vercel-Projekteinstellungen als Produktionsvariablen setzen. Die Datei weder hochladen noch einchecken.
-5. Die Adressen der eigenen Datenschutzerklärung und des Impressums unter `PRIVACY_URL` und `IMPRINT_URL` setzen. Die Community-Seite verlinkt HTTPS-Adressen im Dialog „Über die Aktion & Datenschutz“. Vor Veröffentlichung die Web- und kommerziellen Nutzungsrechte der bereitgestellten Schriften prüfen, insbesondere bei Akira Expanded Demo.
+5. Die Adressen der eigenen Datenschutzerklärung und des Impressums unter `PRIVACY_URL` und `IMPRINT_URL` setzen. Die Community-Seite verlinkt HTTPS-Adressen im Fußbereich. Vor Veröffentlichung die Web- und kommerziellen Nutzungsrechte der bereitgestellten Schriften prüfen, insbesondere bei Akira Expanded Demo.
 6. Produktion deployen und `/admin` auf der eingetragenen Domain öffnen. Die Regie muss PostgreSQL als Speicher anzeigen. Änderungen an Vercel-Variablen erfordern ein neues Deployment.
 
 Vercel ruft `/api/cleanup` einmal täglich auf. Der Zeitplan `0 3 * * *` entspricht dem [Cron-Limit des Hobby-Tarifs](https://vercel.com/docs/schedules/cron-jobs/usage-and-pricing). Vercel kann den Job in diesem Tarif zwischen 03:00 und 03:59 Uhr UTC ausführen. Für die Bereinigung muss [CRON_SECRET](https://vercel.com/docs/cron-jobs/manage-cron-jobs) in der Produktionsumgebung gesetzt sein. Vercel sendet den Wert automatisch als Bearer-Token. Den ersten erfolgreichen Aufruf in den Logs prüfen. Twitch-Zustellungen und die Anzeige des Baums laufen unabhängig davon.
@@ -66,12 +66,12 @@ Jeder einzelne Cheer erzeugt den Anhänger für die höchste erreichte Stufe. Kl
 | ---: | --- | ---: | --- |
 | 50 | Schneeflocke | 750 | Bierkugel |
 | 100 | Glaskugel in vier Farben | 1.000 | Festtagskugel |
-| 150 | Herz | 1.500 | Schmetterling |
+| 150 | Herz | 1.500 | LISSY-Badge |
 | 200 | Musiknote | 2.000 | Foto-Emote |
 | 250 | Goldstern | 2.500 | Schneemann |
 | 300 | Y2K-Mix | 3.500 | LISSY-Schriftzug |
 | 350 | Saturn | 5.000 | Goldglocke |
-| 400 | Blitz | 7.500 | Hunde-Kugel |
+| 400 | Blitz | 7.500 | Waschi |
 | 500 | Zuckerstange | 10.000 | Eiskristall |
 | 600 | Mond | 20.000 | Goldenes L |
 

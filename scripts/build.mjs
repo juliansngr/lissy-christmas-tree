@@ -4,7 +4,7 @@ import sharp from 'sharp';
 export async function build(){
   await mkdir('public/assets',{recursive:true});
   await cp('demo/fonts','public/fonts',{recursive:true});
-  const widths={tanne:1024,winternacht:1900,bier:256,elfenbein:320,emote:256,'lissy-gold':480,lissy:540,charms:900};
+  const widths={tanne:1024,winternacht:1900,bier:256,elfenbein:320,emote:256,'lissy-gold':480,lissy:540,badge:144,charms:1100};
   for(const [name,width] of Object.entries(widths)){
     const source='demo/assets/'+name+'.png';
     const target='public/assets/'+name+'.webp';
