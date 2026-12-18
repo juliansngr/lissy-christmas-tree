@@ -8,7 +8,7 @@
     [600,'Flirt','flirt'],[750,'Bierkugel','beer'],[1000,'Festtagskugel','royal'],
     [1500,'Lissy-Badge','badge'],[2000,'Emote','emote'],[2500,'Schneemann','snowman'],
     [3500,'LISSY','lissy'],[5000,'Goldglocke','bell'],[7500,'Regenbogenherz','heartz'],
-    [10000,'Eiskristall','ice'],[20000,'Goldenes L','top']
+    [10000,'Kack-Haufen','kacke'],[20000,'Goldenes L','top']
   ].map(([bits,name,icon],index)=>({bits,name,icon,index}));
   const tierFor = (bits,prices) => tiers.findLast(t => bits >= (prices?.[t.index]??t.bits));
   const encode = (tier,color) => String.fromCharCode(36+tier.index*4+color);

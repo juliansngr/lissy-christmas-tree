@@ -16,6 +16,8 @@
   function showMotif(idx,color=0){
     active=(idx+Baum.tiers.length)%Baum.tiers.length;
     const t=Baum.tiers[active];
+    $('motif').classList.toggle('show-topper',t.icon==='top');
+    $('topper-description').hidden=t.icon!=='top';
     $('jewel').innerHTML=ornament(t.icon,color);
     $('motifName').textContent=t.name;
     $('range').textContent=(prices[active+1]?fmt(prices[active])+' bis '+fmt(prices[active+1]-1):'Ab '+fmt(prices[active]))+' Bits pro Cheer';
@@ -35,8 +37,7 @@
   function legend(){
     $('tiers').replaceChildren();
     for(const t of Baum.tiers){
-      const b=document.createElement('button');
-      b.innerHTML=ornament(t.icon)+'<span>'+t.name+'<small>'+fmt(prices[t.index])+' Bits</small></span>';
+      const b=ornamentButton(t,prices[t.index]);
       b.onclick=()=>showMotif(t.index);
       $('tiers').append(b);
     }

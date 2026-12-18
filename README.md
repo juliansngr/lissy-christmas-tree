@@ -72,7 +72,7 @@ Jeder einzelne Cheer erzeugt den Anhänger für die höchste erreichte Stufe. Kl
 | 300 | Samma | 3.500 | LISSY-Schriftzug |
 | 350 | Pfeffi | 5.000 | Goldglocke |
 | 400 | Blitz | 7.500 | Animiertes Regenbogenherz |
-| 450 | Zuckerstange | 10.000 | Eiskristall |
+| 450 | Zuckerstange | 10.000 | Kack-Haufen |
 | 500 | Waschi | 20.000 | Goldenes L |
 | 600 | Flirt | | |
 

@@ -13,7 +13,7 @@ test('Alle 21 Motive behalten ihre Position im gespeicherten Layout und die Stan
     [50,'snow'],[100,'bauble'],[150,'heart'],[200,'music'],[250,'star'],[300,'samma'],
     [350,'pfeffi'],[400,'bolt'],[450,'cane'],[500,'dog'],[600,'flirt'],[750,'beer'],[1000,'royal'],
     [1500,'badge'],[2000,'emote'],[2500,'snowman'],[3500,'lissy'],[5000,'bell'],
-    [7500,'heartz'],[10000,'ice'],[20000,'top']
+    [7500,'heartz'],[10000,'kacke'],[20000,'top']
   ];
   assert.deepEqual(tiers.map(t=>[t.bits,t.icon]),motifs);
   for (const [i,t] of tiers.entries()) {
@@ -25,7 +25,7 @@ test('Alle 21 Motive behalten ihre Position im gespeicherten Layout und die Stan
   assert.equal(tierFor(1500).name,'Lissy-Badge');
   assert.equal(tierFor(500).name,'Waschi');
   assert.equal(tierFor(7500).name,'Regenbogenherz');
-  assert.equal(tierFor(10000).name,'Eiskristall');
+  assert.equal(tierFor(10000).name,'Kack-Haufen');
 });
 
 test('Regenbogenherz behält die 25 Animationsbilder bei 20 fps', async () => {

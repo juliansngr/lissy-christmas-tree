@@ -21,7 +21,7 @@ svg.ornament {width:100%;height:100%;display:block;overflow:visible;pointer-even
   transform:translate(-50%,-50%);border:none;background:none;outline-offset:2px;
   border-radius:50%;touch-action:manipulation;transition:width .34s;isolation:isolate;
 }
-.fam-tree .item.ft-stack.top {width:19.8%}
+.fam-tree .item.ft-stack.top {width:23%}
 .fam-tree .ft-stack.top .ft-piece {transform-origin:50% 90%}
 .fam-tree .ft-stack.top::before {
   content:"";position:absolute;inset:-18%;border-radius:50%;pointer-events:none;
@@ -49,7 +49,7 @@ svg.ornament {width:100%;height:100%;display:block;overflow:visible;pointer-even
 .fam-tree .ft-piece.ft-star .ornament {filter:drop-shadow(0 0 3px #ffb2298f)}
 .fam-tree .ft-piece.ft-snow .ornament {filter:drop-shadow(0 0 2px #85dfff)}
 .fam-tree .ft-depth-0:is(.ft-lissy,.ft-pfeffi,.ft-samma) {inset:-29%}
-.fam-tree .ft-depth-0:is(.ft-dog,.ft-emote,.ft-beer,.ft-badge,.ft-flirt,.ft-heartz) {inset:-8%}
+.fam-tree .ft-depth-0:is(.ft-dog,.ft-emote,.ft-beer,.ft-badge,.ft-flirt,.ft-heartz,.ft-kacke) {inset:-8%}
 .heartz-still {display:none}
 .ft-quiet .heartz-still {display:inline}
 .ft-quiet .heartz-motion {display:none}
@@ -109,10 +109,6 @@ svg.ornament {width:100%;height:100%;display:block;overflow:visible;pointer-even
 .ft-simulation #tiers .ornament {width:29px;height:29px}
 .ft-simulation #tiers button>span {color:inherit;margin:0;font:300 11px/1.35 Sequel,Arial,sans-serif;white-space:normal;overflow-wrap:anywhere}
 .ft-simulation #tiers button small {display:block;color:var(--gold);font:300 10px/1.4 Sequel,Arial,sans-serif}
-@media(max-width:680px),(min-width:961px) {
-  .ft-simulation #tiers button:last-child {grid-column:1/-1;justify-content:center}
-  .ft-simulation #tiers button:last-child small {display:inline;margin-left:10px}
-}
 .ft-simulation .volume select,.ft-simulation #empty {font-size:12px;font-weight:300}
 .ft-simulation footer label {font-size:12px;font-weight:300}
 .ft-simulation .note {font-size:10px}
@@ -128,7 +124,7 @@ svg.ornament {width:100%;height:100%;display:block;overflow:visible;pointer-even
   .ft-simulation .guide {width:100%}
 }
 @media(min-width:681px) and (max-width:960px) {
-  .ft-simulation #tiers {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ft-simulation #tiers {grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media(max-width:680px) {
   .ft-simulation #tiers button>span {font-size:10px}
@@ -146,4 +142,44 @@ svg.ornament {width:100%;height:100%;display:block;overflow:visible;pointer-even
   .ft-simulation #tiers button>span {font-size:9px;white-space:normal;overflow-wrap:anywhere}
   .ft-simulation .volume,.ft-simulation #empty {width:100%}
   .ft-simulation .stats small {font-size:7.5px}
+}
+
+/* Die Baumspitze hat im Katalog und in der Probe die ganze Reihe für sich. */
+#tiers .tree-topper {
+  grid-column:1/-1;position:relative;isolation:isolate;overflow:hidden;
+  display:flex;justify-content:center;align-items:center;gap:clamp(12px,1.3vw,20px);
+  margin-top:9px;padding:12px 14px;border:1px solid transparent;border-radius:15px;
+  background:radial-gradient(ellipse 42% 140% at 15% 50%,#96511899,transparent),
+    linear-gradient(117deg,#44281a,#242131 48%,#171e33) padding-box,
+    linear-gradient(125deg,#d39842,#fff1ad 25%,#ac6b23 60%,#ffe4a0) border-box;
+  box-shadow:inset 0 0 20px #ffa22a11,0 3px 16px #0a0d2288;
+}
+#tiers .tree-topper .topper-art {
+  position:relative;display:grid;place-items:center;flex:0 0 clamp(58px,23%,85px);
+  aspect-ratio:1;margin:0;
+}
+.topper-art::before {
+  content:"";position:absolute;inset:-48%;z-index:-1;
+  background:repeating-conic-gradient(from 6deg,#ffde7f55,transparent 4deg 15deg);
+  mask-image:radial-gradient(closest-side,black 35%,transparent);
+}
+.topper-art::after,.tree-topper::after {
+  content:"";position:absolute;right:-2%;top:7%;width:17%;aspect-ratio:1;
+  background:#fff5be;clip-path:polygon(50% 0,58% 40%,100% 50%,58% 60%,50% 100%,42% 60%,0 50%,42% 40%);
+  animation:topper-shine 3.2s ease-in-out infinite alternate;
+}
+.tree-topper::after {right:10px;top:8px;width:9px;animation-delay:-2.3s}
+@keyframes topper-shine {from{opacity:.42;scale:.63}to{opacity:1;scale:1.13}}
+#tiers .tree-topper .ornament {width:100%;height:auto;filter:drop-shadow(0 0 10px #ffaf36ad)}
+#tiers .tree-topper:is(:hover,:focus-visible) .ornament {transform:scale(1.09) rotate(-5deg)}
+#tiers .tree-topper .topper-info {display:block;max-width:250px;line-height:1.4;margin:0}
+.topper-info strong {
+  display:block;font:800 clamp(14px,1.1vw,18px)/1.2 Akira,Arial,sans-serif;letter-spacing:-.025em;
+  background:linear-gradient(#fff9da 10%,#ffe298 55%,#ffb343);background-clip:text;color:transparent;
+}
+#tiers .tree-topper .topper-info small {display:block;color:#ffdb87;font:500 12px/1.5 Sequel,Arial,sans-serif;margin:2px 0 4px}
+.topper-note {display:block;color:#fff4db;font:200 clamp(10px,.8vw,12px)/1.5 Sequel,Arial,sans-serif;text-wrap:pretty}
+@media(max-width:375px),(min-width:961px) and (max-width:1120px) {
+  #tiers .tree-topper {padding:10px;gap:9px}
+  .topper-info strong {font-size:12px}
 }

@@ -145,7 +145,7 @@ test('Umstellung auf 21 Stufen behält Waschi, Zuckerstange, Spitze und Farben a
   const tree=upgradeTree({prices,layout});
   assert.deepEqual(tree.prices,model.tiers.map(t=>t.bits));
   const events=Array.from(tree.layout,model.decode);
-  assert.deepEqual(events.map(e=>e.tier.icon),['cane','dog','ice','top']);
+  assert.deepEqual(events.map(e=>e.tier.icon),['cane','dog','kacke','top']);
   assert.ok(events.every(e=>e.color===2));
   assert.equal(upgradeTree(tree).layout,tree.layout);
 });

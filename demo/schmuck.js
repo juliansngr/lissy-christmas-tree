@@ -90,7 +90,9 @@
     svg('royal',ball('royal')+'<path d="M15 51Q50 68 85 51M15 63Q50 80 85 63M49 24Q22 53 49 93M51 24Q78 53 51 93" fill="none" stroke="#ffda7c" stroke-width="3"/><path d="M50 41L56 54L68 60L56 66L50 80L44 66L32 60L44 54Z" fill="#ffed9c"/>'+shine)+
     svg('snowman','<circle cx="51" cy="68" r="30" fill="url(#pearl)"/><circle cx="51" cy="35" r="22" fill="url(#pearl)"/><path d="M33 51Q49 59 69 51L66 82" fill="none" stroke="#f73b38" stroke-width="10" stroke-linecap="round"/><path d="M24 24H78M39 21V7H62V21" stroke="#202945" stroke-width="10" stroke-linecap="round"/><path d="M33 15H67" stroke="#f34038" stroke-width="6"/><circle cx="42" cy="34" r="3.3"/><circle cx="58" cy="34" r="3.3"/><path d="M47 36L29 43L51 44Z" fill="#ff8021"/><circle cx="48" cy="70" r="4"/><circle cx="48" cy="85" r="4"/>')+
     svg('bell','<circle cx="50" cy="82" r="13" fill="#ff9f20"/><path d="M9 77C36 53 11 22 50 20C89 22 64 53 91 77Q50 88 9 77Z" fill="url(#gold)" stroke="#ffe39e" stroke-width="3"/><path d="M15 68Q50 76 85 68" fill="none" stroke="#ad501a" stroke-width="4"/><path d="M50 19Q9 -12 23 25Q28 40 50 19Q91 -12 77 25Q72 40 50 19" fill="#f43136" stroke="#ee4634" stroke-width="3"/><circle cx="50" cy="19" r="7" fill="#ffcf40"/>')+
-    svg('ice','<path d="M50 3L85 31L74 67L50 97L26 67L15 31Z" fill="#83dafa" stroke="#edfbff" stroke-width="3"/><path d="M50 4L37 39L15 31ZM50 97L37 39L63 39Z" fill="white"/><path d="M85 31L63 39L50 97L74 67Z" fill="#6981ed"/><path d="M50 4L37 39H63Z" fill="#beefff"/><path d="M37 39L50 97L26 67Z" fill="#36a2d4"/>')+
+    svg('kacke','<image href="./assets/kacke.png" x="7" y="13" width="86" height="86"/>'+clasp(22)+
+      '<path fill="url(#gold)" stroke="#fff4b7" stroke-width=".7" d="M17 29Q18 37 25 38Q18 39 17 47Q16 39 9 38Q16 37 17 29ZM86 19Q87 30 96 31Q87 32 86 43Q85 32 76 31Q85 30 86 19Z"/>'+
+      '<circle cx="76" cy="21" r="2" fill="#ffef97"/>')+
     '</defs></svg>';
   document.body.insertAdjacentHTML('afterbegin',defs);
   window.ornament = (icon, color=0) => {
@@ -102,5 +104,20 @@
       '<image class="heartz-motion" href="./assets/heartz.gif" x="7" y="14" width="86" height="86"/>'+
       '<image class="heartz-still" href="./assets/heartz-still.webp" x="7" y="14" width="86" height="86"/>':'';
     return '<svg class="ornament" aria-hidden="true" viewBox="0 0 100 100"><use href="#o-'+key+'"/>'+extra+'</svg>';
+  };
+  // Gleiche Auszeichnung in der Live-Ansicht und bei den Test-Cheers.
+  window.ornamentButton = (tier, bits) => {
+    const b = document.createElement('button');
+    const price = bits.toLocaleString('de-DE')+' Bits';
+    const art = window.ornament(tier.icon);
+    if (tier.icon==='top') {
+      b.className='tree-topper';
+      b.innerHTML='<span class="topper-art">'+art+'</span>'+
+        '<span class="topper-info"><strong>'+tier.name+'</strong><small>Ab '+price+'</small>'+
+        '<span class="topper-note">Dein L kommt als riesige Spitze ganz oben auf den Baum.</span></span>';
+    } else {
+      b.innerHTML=art+'<span>'+tier.name+'<small>'+price+'</small></span>';
+    }
+    return b;
   };
 })();

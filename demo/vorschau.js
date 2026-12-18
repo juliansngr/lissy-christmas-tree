@@ -66,8 +66,7 @@
   }
   if (!overlay) {
     for (const t of tiers) {
-      const b=document.createElement('button');
-      b.innerHTML=ornament(t.icon)+'<span>'+t.name+'<small>'+number(t.bits)+' Bits</small></span>';
+      const b=ornamentButton(t,t.bits);
       b.onclick=()=>{
         addTest(t.bits,Math.min(duration-1,minute*60));
         render(tests.at(-1).id);
