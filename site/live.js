@@ -86,14 +86,12 @@
       $('kinds').nextElementSibling.textContent=kinds===1?'Motiv':'Motive';
       $('minimum').textContent=fmt(prices[0])+(prices[0]===1?' Bit':' Bits');
       $('crown').textContent=fmt(prices.at(-1))+' Bits';
-      $('twitch').hidden=!s.channel;
-      if(s.channel)$('twitch').href='https://www.twitch.tv/'+encodeURIComponent(s.channel);
       for(const field of ['privacyLink','imprintLink']){
         $(field).hidden=!s[field];
         if(s[field])$(field).href=s[field];
       }
       $('privacy').hidden=!s.names;
-      document.querySelector('footer').hidden=!(s.names||s.channel||s.privacyLink||s.imprintLink);
+      document.querySelector('footer').hidden=!(s.names||s.privacyLink||s.imprintLink);
       document.querySelector('.find').hidden=!s.names;
       if(!s.names)$('query').value='';
       if(!$('matches').hidden)search();
@@ -138,10 +136,6 @@
         }else detailsPending=false;
         render(s,visiblePeople);
       }
-      if(!overlay){
-        $('status').textContent=detailsPending?'Lade Namen …':current.live?'Live':current.started?'Pausiert':'Vor dem Stream';
-        $('status').classList.toggle('on',current.live);
-      }
       failures=0;
     }catch{
       if(current&&visiblePeople.length){
@@ -149,7 +143,6 @@
         detailsPending=true;
         render(current);
       }
-      if(!overlay)$('status').textContent='Verbinde erneut …';
       failures++;
     }finally{
       if(visiblePeople.length){
