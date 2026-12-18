@@ -1,0 +1,25 @@
+import {mkdir,readFile,writeFile,cp,readdir} from 'node:fs/promises';
+import sharp from 'sharp';
+
+export async function build(){
+  await mkdir('public/assets',{recursive:true});
+  await cp('demo/fonts','public/fonts',{recursive:true});
+  const widths={tanne:1024,winternacht:1900,bier:256,elfenbein:320,emote:256,'lissy-gold':480,lissy:540,charms:900};
+  for(const [name,width] of Object.entries(widths)){
+    const source='demo/assets/'+name+'.png';
+    const target='public/assets/'+name+'.webp';
+    await sharp(source).resize({width,withoutEnlargement:true}).webp({quality:89}).toFile(target);
+  }
+  await cp('demo/assets/hund.svg','public/assets/hund.svg');
+  async function asset(file,name){
+    const src=await readFile(file,'utf8');
+    const data=src.replaceAll('overlay.html','probe-overlay').replace(/assets\/([\w-]+)\.png/g,'assets/$1.webp');
+    await writeFile('public/'+name,data);
+  }
+  for(const name of await readdir('site'))await asset('site/'+name,name);
+  for (const name of ['baum.js','baum.css','fonts.css','modell.js','schmuck.js','stil.css','vorschau.js'])await asset('demo/'+name,name);
+  await asset('demo/index.html','probe.html');
+  await asset('demo/overlay.html','probe-overlay.html');
+  console.log('FAM-Baum erstellt.');
+}
+await build();

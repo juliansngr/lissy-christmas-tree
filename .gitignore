@@ -1,0 +1,10 @@
+.env*
+!.env.example
+.vercel/
+node_modules/
+.fam/
+public/
+output/
+tmp/
+*.log
+*.sqlite*

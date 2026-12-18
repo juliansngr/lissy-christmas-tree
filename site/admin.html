@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Baumregie · LISSY</title>
+  <link rel="icon" href="./assets/lissy-gold.png">
+  <link rel="stylesheet" href="./fonts.css">
+  <link rel="stylesheet" href="./baum.css">
+  <link rel="stylesheet" href="./admin.css">
+</head>
+<body class="regie">
+  <svg aria-hidden="true" width="0" height="0" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="out" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4 9 15M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></symbol>
+    <symbol id="exit" viewBox="0 0 24 24"><path d="M11 3H4v18h7M9 12h13m-5-5 5 5-5 5"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16q-1 0-1-2V5q0-2 2-2h9q2 0 2 1"/></symbol>
+    <symbol id="screen" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M8 21h8m-4-3v3"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l14-8z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 6v12m8-12v12"/></symbol>
+    <symbol id="tw" viewBox="0 0 24 24"><path d="M4 3H22V15L17 20H13L9 23V20H4Z M11 8V13M16 8V13"/></symbol>
+    <symbol id="sliders" viewBox="0 0 24 24"><path d="M5 4v9m0 5v2m7-16v2m0 5v9m7-16v9m0 5v2"/><circle cx="5" cy="15.5" r="2.5"/><circle cx="12" cy="8.5" r="2.5"/><circle cx="19" cy="15.5" r="2.5"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M10 4C10 10 8 12 2 13Q10 14 10 22Q11 14 18 13Q11 12 10 4ZM19 2V8M16 5H22"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+  </svg>
+
+  <div id="startup" class="gate"><p class="eyebrow">Regie wird geladen …</p></div>
+  <main id="auth" class="gate" hidden>
+    <div class="panel login">
+      <img class="wordmark" src="./assets/lissy.png" alt="LISSY">
+      <p class="eyebrow">Weihnachtsstream</p>
+      <h1>Baumregie</h1>
+      <form id="login">
+        <label>Benutzername<input name="username" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="64" required></label>
+        <label>Passwort
+          <span class="reveal">
+            <input id="pass" type="password" name="password" autocomplete="current-password" maxlength="256" required>
+            <button type="button" class="bare" id="reveal" aria-label="Passwort anzeigen" aria-pressed="false"><svg class="icon"><use href="#eye"/></svg></button>
+          </span>
+        </label>
+        <p id="login-error" class="notice error" role="alert" hidden></p>
+        <button type="submit" class="primary"><svg class="icon"><use href="#lock"/></svg>Anmelden</button>
+      </form>
+    </div>
+    <a class="muted" href="/">Zum Community-Baum <svg class="icon"><use href="#out"/></svg></a>
+  </main>
+
+  <div class="shell" id="dashboard" hidden>
+    <header class="masthead">
+      <div class="brand">
+        <img class="wordmark" src="./assets/lissy.png" alt="LISSY">
+        <p class="eyebrow">Weihnachtsstream</p>
+      </div>
+      <nav class="links" aria-label="Ansichten">
+        <a href="/" id="community-link" target="_blank" rel="noopener">Zum Baum <svg class="icon"><use href="#out"/></svg></a>
+        <a href="/probe" target="_blank" rel="noopener">Probe <svg class="icon"><use href="#out"/></svg></a>
+        <button id="logout" class="bare"><svg class="icon"><use href="#exit"/></svg>Abmelden</button>
+      </nav>
+    </header>
+    <main>
+      <div class="page-top">
+        <h1>Baumregie</h1>
+        <span id="sync" class="dot">Verbunden</span>
+      </div>
+      <nav class="tabs" aria-label="Regie" role="tablist">
+        <button id="tab-live" role="tab" aria-selected="true" aria-controls="live"><svg class="icon"><use href="#sliders"/></svg>Übersicht</button>
+        <button id="tab-prices" role="tab" aria-selected="false" tabindex="-1" aria-controls="prices"><svg class="icon"><use href="#spark"/></svg>Schmuck &amp; Bits</button>
+        <button id="tab-twitch" role="tab" aria-selected="false" tabindex="-1" aria-controls="twitch"><svg class="icon"><use href="#tw"/></svg>Twitch <span id="tw-dot" aria-hidden="true"></span></button>
+      </nav>
+      <p id="offline" role="alert" class="notice error" hidden>Aktualisierung fehlgeschlagen. Die Regie zeigt den letzten bekannten Stand und versucht es erneut.</p>
+      <div id="live" role="tabpanel" aria-labelledby="tab-live">
+        <div class="columns">
+          <section class="panel scene">
+            <div class="row">
+              <h2><svg class="icon"><use href="#screen"/></svg> OBS-Vorschau</h2>
+              <span id="scene-status" class="dot"></span>
+            </div>
+            <iframe id="preview" title="Aktueller Baum, unabhängig von der Sichtbarkeit in OBS" loading="lazy" tabindex="-1"></iframe>
+            <div class="obs">
+              <button id="copy-obs"><svg class="icon"><use href="#copy"/></svg>OBS-Link kopieren</button>
+              <p>Browserquelle · 720 × 1.080 px · 30 fps</p>
+            </div>
+          </section>
+          <div class="control-stack">
+            <section class="panel controls">
+              <div class="row">
+                <h2>Aktion</h2>
+                <span id="status" class="dot"></span>
+              </div>
+              <dl class="stats">
+                <div><dt>Cheers</dt><dd id="count"></dd></div>
+                <div><dt>Bits</dt><dd id="sum"></dd></div>
+                <div><dt>Seit Start</dt><dd id="elapsed"></dd></div>
+              </dl>
+              <div class="buttonline">
+                <button id="run" class="primary"><svg class="icon"><use href="#play"/></svg><span>Aktion starten</span></button>
+                <button id="finale" class="gold"><svg class="icon"><use href="#spark"/></svg>Finale auslösen</button>
+              </div>
+              <div class="channel-row">
+                <svg class="icon"><use href="#tw"/></svg>
+                <span id="channel"></span>
+                <button class="bare accent" id="twitch-shortcut">Einrichten</button>
+              </div>
+            </section>
+            <section class="panel settings">
+              <label class="switch">
+                <span>Baum in OBS anzeigen<small>Die Community-Seite bleibt immer sichtbar.</small></span>
+                <input type="checkbox" role="switch" id="visible">
+              </label>
+              <label class="switch">
+                <span>Lichteffekte &amp; Animationen<small>Auf dem Overlay und der Community-Seite.</small></span>
+                <input type="checkbox" role="switch" id="effects">
+              </label>
+              <label class="switch">
+                <span>Namen, Bits &amp; Uhrzeit veröffentlichen<small>Nur nach Freigabe. Ausschalten löscht gespeicherte Namen.</small></span>
+                <input type="checkbox" role="switch" id="names">
+              </label>
+            </section>
+          </div>
+        </div>
+        <section class="panel recent">
+          <div class="row">
+            <h2>Letzte Cheers</h2>
+            <button id="open-add"><svg class="icon"><use href="#plus"/></svg>Manuell ergänzen</button>
+          </div>
+            <div class="recent-filter" id="recent-filter" hidden>
+              <input id="recent-search" type="search" autocomplete="off" spellcheck="false" maxlength="32"
+                placeholder="Nach Namen suchen" aria-label="Cheers der letzten 24 Stunden nach Namen durchsuchen" aria-controls="events">
+              <small id="recent-hint" role="status"></small>
+            </div>
+          <div id="events"></div>
+        </section>
+        <div class="row utility">
+          <span id="storage"></span>
+          <button id="reset" class="bare danger">Baum zurücksetzen</button>
+        </div>
+      </div>
+
+      <section id="prices" role="tabpanel" aria-labelledby="tab-prices" class="panel" hidden>
+        <h2>Schmuckstufen</h2>
+        <p class="muted">Trage pro Motiv die Mindestzahl an Bits ein. Die Werte müssen aufsteigen. Änderungen gelten für neue Cheers.</p>
+        <form id="price-form">
+          <div id="price-grid"></div>
+          <div class="row form-actions">
+            <button id="defaults" type="button" class="bare">Standardwerte laden</button>
+            <button type="submit" id="save-prices" class="primary">Stufen speichern</button>
+          </div>
+        </form>
+      </section>
+
+      <div id="twitch" role="tabpanel" aria-labelledby="tab-twitch" hidden>
+        <p id="tw-result" role="status" class="notice" hidden></p>
+        <div class="columns">
+          <div class="control-stack">
+            <section class="panel connect">
+              <div class="row">
+                <h2><svg class="icon"><use href="#tw"/></svg> Twitch-Kanal</h2>
+                <span class="dot" id="tw-status"></span>
+              </div>
+              <strong id="account"></strong>
+              <p class="muted" id="tw-detail"></p>
+              <div class="buttonline">
+                <button id="connect" class="purple"><svg class="icon"><use href="#tw"/></svg>Mit Twitch verbinden</button>
+                <button id="check">Status prüfen</button>
+                <button class="bare danger" id="disconnect">Kanal trennen</button>
+              </div>
+            </section>
+            <section class="panel">
+              <h2>App-Zugang</h2>
+              <p class="muted" id="config-info"></p>
+              <form id="credentials" autocomplete="off">
+                <label>Client-ID<input required name="clientId" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="128"></label>
+                <label>Client-Secret<input required type="password" name="clientSecret" autocomplete="new-password" maxlength="256"></label>
+                <button type="submit">Zugang speichern</button>
+              </form>
+            </section>
+          </div>
+          <section class="panel guide">
+            <h2>Twitch einrichten</h2>
+            <p class="notice" id="local-info" hidden>Für Webhooks braucht Twitch eine öffentlich erreichbare HTTPS-Adresse. Lokal kannst du den Baum bereits manuell schmücken.</p>
+            <ol>
+              <li>Eine vertrauliche App in der <a href="https://dev.twitch.tv/console/apps" target="_blank" rel="noopener">Twitch Developer Console <svg class="icon"><use href="#out"/></svg></a> anlegen oder öffnen.</li>
+              <li>Diese URL exakt als OAuth-Weiterleitungs-URL speichern.
+                <div class="copy-field"><input readonly id="redirect" aria-label="OAuth-Weiterleitungs-URL"><button type="button" id="copy-redirect" aria-label="Weiterleitungs-URL kopieren"><svg class="icon"><use href="#copy"/></svg></button></div>
+              </li>
+              <li>Client-ID und Client-Secret hier hinterlegen, falls sie noch nicht konfiguriert sind. Das Secret wird nach dem Speichern nicht mehr angezeigt.</li>
+              <li>„Mit Twitch verbinden“ auswählen und als Kanalinhaber den Lesezugriff auf Bits erlauben. Die Regie richtet das Abo für Cheers automatisch ein.</li>
+              <li>Den Status prüfen und in der Übersicht die Aktion starten. Nur reguläre Cheers ab der ersten Schmuckstufe zählen.</li>
+            </ol>
+            <p class="muted">Webhook für die technische Prüfung</p>
+            <div class="copy-field"><input readonly id="callback" aria-label="Webhook-Adresse"><button id="copy-callback" aria-label="Webhook-Adresse kopieren"><svg class="icon"><use href="#copy"/></svg></button></div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="question" aria-labelledby="question-title" aria-describedby="question-text">
+    <form method="dialog">
+      <h2 id="question-title"></h2>
+      <p class="muted" id="question-text"></p>
+      <div class="buttonline">
+        <button value="cancel" autofocus>Abbrechen</button>
+        <button value="ok" id="confirm" class="primary"></button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="manual" aria-labelledby="manual-title">
+    <form id="manual-form">
+      <div class="row">
+        <h2 id="manual-title">Cheer ergänzen</h2>
+        <button type="button" class="bare" id="close-manual" aria-label="Schließen"><svg class="icon"><use href="#close"/></svg></button>
+      </div>
+      <p class="muted">Dieser Eintrag erscheint direkt am echten Baum. Für Testdaten gibt es die <a href="/probe" target="_blank" rel="noopener">Probe</a>.</p>
+      <label id="sender">Name (optional)<input name="name" maxlength="32" placeholder="Anonym" autocomplete="off"></label>
+      <label>Bits<input type="number" inputmode="numeric" name="bits" required min="1" max="1000000" step="1"></label>
+      <div id="manual-tier"></div>
+      <p class="notice error" id="manual-error" role="alert" hidden></p>
+      <button type="submit" class="primary">Am Baum aufhängen</button>
+    </form>
+  </dialog>
+  <dialog id="copy-dialog" aria-labelledby="copy-title">
+    <form method="dialog">
+      <h2 id="copy-title">Link manuell kopieren</h2>
+      <input id="copy-text" aria-label="Link" readonly>
+      <button>Schließen</button>
+    </form>
+  </dialog>
+  <div class="notice" id="message" role="status" hidden></div>
+
+  <script src="./modell.js"></script>
+  <script src="./schmuck.js"></script>
+  <script src="./admin.js"></script>
+</body>
+</html>

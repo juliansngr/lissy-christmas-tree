@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#06162d">
+  <title>Unser FAM-Baum · LISSY</title>
+  <link rel="icon" href="./assets/lissy-gold.png">
+  <link rel="stylesheet" href="./stil.css">
+  <link rel="stylesheet" href="./baum.css">
+  <link rel="stylesheet" href="./live.css">
+</head>
+<body class="community">
+  <header>
+    <a class="wordmark" href="/" aria-label="Lissy Startseite"><img src="./assets/lissy.png" alt="LISSY"><span>FAM<br>WEIHNACHTSSTREAM</span></a>
+    <div class="actions">
+      <span class="status" id="status" role="status">Verbinde …</span>
+      <button id="share" aria-label="Link kopieren" type="button" class="outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></svg><span>Link kopieren</span></button>
+    </div>
+  </header>
+  <main>
+    <section class="intro">
+      <div class="eyebrow"><span></span> Weihnachten 2026</div>
+      <h1>Unser<br><em>FAM-Baum</em></h1>
+      <p id="about">Aus euren Cheers entsteht unser Weihnachtsbaum. Gemeinsam schmücken wir ihn im Stream.</p>
+      <div class="stats" aria-live="polite">
+        <div><strong id="total">–</strong><small>Cheers</small></div>
+        <div><strong id="kinds">–</strong><small>Motive</small></div>
+      </div>
+      <div class="find" hidden>
+        <label for="query">
+          <svg width="19" height="19" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="9" r="6.8"/><path d="M14 14L21 21"/></svg>
+          <input id="query" type="search" autocomplete="off" placeholder="Deinen Namen suchen" aria-label="Anzeigenamen suchen" maxlength="32">
+        </label>
+        <div id="matches" aria-live="polite" hidden></div>
+      </div>
+      <button id="latest" hidden><span id="lastmotif"></span><span><small>Zuletzt aufgehängt</small><span id="lastlabel"></span></span><b>↗</b></button>
+    </section>
+    <div class="stage">
+      <div class="tree">
+        <img src="./assets/tanne.png" width="1024" height="1536" alt="Gemeinsamer Weihnachtsbaum" draggable="false">
+        <div id="lights" aria-hidden="true"></div>
+        <div id="items"></div>
+        <aside id="details" aria-label="Details zum Anhänger" hidden></aside>
+      </div>
+      <button id="zoom" class="outline" aria-pressed="false" aria-label="Baum vergrößern">⛶</button>
+    </div>
+    <section class="catalog">
+      <h2>Baumschmuck</h2>
+      <p>Wähle ein Motiv für die Großansicht.</p>
+      <div id="tiers"></div>
+    </section>
+  </main>
+  <footer>
+    <a id="twitch" hidden target="_blank" rel="noopener noreferrer">Auf Twitch ansehen ↗</a>
+    <button id="info">Über die Aktion &amp; Datenschutz</button>
+    <a class="regie-link" href="/admin">Regie</a>
+  </footer>
+  <dialog id="motif">
+    <form method="dialog"><button class="dismiss" aria-label="Schließen">×</button></form>
+    <div id="jewel"></div>
+    <h2 id="motifName"></h2>
+    <p id="range"></p>
+    <div id="variants"></div>
+    <div class="browse"><button id="previous" class="outline" aria-label="Vorheriges Motiv">←</button><span id="where"></span><button id="next" class="outline" aria-label="Nächstes Motiv">→</button></div>
+  </dialog>
+  <dialog id="notice">
+    <form method="dialog"><button class="dismiss" aria-label="Schließen">×</button></form>
+    <h2>Unser FAM-Baum</h2>
+    <p>Pro Cheer auf Twitch erscheint der Schmuck für die höchste erreichte Stufe. Mehrere kleine Cheers werden einzeln gewertet. Auf den Ästen können mehrere Anhänger hängen. Wähle einen aus, um durch den Verlauf zu blättern.</p>
+    <p>Das goldene L bleibt auf der Spitze. Weitere Cheers dieser Stufe bringen es erneut zum Leuchten.</p>
+    <p id="privacy"></p>
+    <p>Du möchtest deinen Namen entfernen lassen? Melde dich bei der Kanalmoderation auf Twitch. Chatnachrichten werden hier nicht angezeigt.</p>
+    <a id="privacyLink" hidden target="_blank" rel="noopener noreferrer">Datenschutzerklärung ↗</a>
+    <a id="imprintLink" hidden target="_blank" rel="noopener noreferrer">Impressum ↗</a>
+  </dialog>
+  <script src="./modell.js"></script>
+  <script src="./schmuck.js"></script>
+  <script src="./baum.js"></script>
+  <script src="./live.js"></script>
+</body>
+</html>

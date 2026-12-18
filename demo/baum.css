@@ -1,0 +1,138 @@
+/* Auch für die kompakte Regie-Vorschau ohne Seitenlayout. */
+svg.ornament {width:100%;height:100%;display:block;overflow:visible;pointer-events:none}
+.fam-tree {position:relative;aspect-ratio:1024/1696;isolation:isolate;--ft-size:7.65%;--ft-light:#ffcd61}
+.fam-tree>img {display:block;position:absolute;bottom:0;width:100%;height:auto;pointer-events:none;user-select:none}
+.fam-tree #lights,.fam-tree .ft-wire {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fam-tree .ft-wire {opacity:.78}
+.fam-tree .ft-bulb,.fam-tree .ft-glint {position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;border-radius:50%}
+.fam-tree .ft-bulb {
+  width:1.04%;background:#fffee5;
+  box-shadow:0 0 2px 1px #fff3a7,0 0 8px 2px #ffc14ece,0 0 15px 3px #ffae2280;
+}
+.fam-tree .ft-bulb:nth-of-type(3n){animation:ft-light 2.8s ease-in-out infinite alternate}
+.fam-tree .ft-bulb:nth-of-type(4n){width:.8%;box-shadow:0 0 2px 1px #fff9db,0 0 8px 3px #ffb037}
+.fam-tree .ft-glint,.fam-tree .ft-stack.top::after {
+  width:3%;background:#fffadf;
+  clip-path:polygon(50% 0,58% 39%,96% 50%,58% 58%,50% 100%,42% 58%,3% 50%,42% 39%);
+  animation:ft-twinkle 4s ease-in-out infinite;
+}
+.fam-tree .item.ft-stack {
+  position:absolute;display:block;width:var(--ft-size);aspect-ratio:1;padding:0;
+  transform:translate(-50%,-50%);border:none;background:none;outline-offset:2px;
+  border-radius:50%;touch-action:manipulation;transition:width .34s;isolation:isolate;
+}
+.fam-tree .item.ft-stack.top {width:19.8%}
+.fam-tree .ft-stack.top .ft-piece {transform-origin:50% 90%}
+.fam-tree .ft-stack.top::before {
+  content:"";position:absolute;inset:-18%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,#ffdb7699,#ffb43244 48%,transparent);
+  animation:ft-light 3s ease-in-out alternate infinite;
+}
+.fam-tree .ft-stack.top::after {
+  content:"";position:absolute;top:15%;left:18%;width:18%;aspect-ratio:1;pointer-events:none;
+}
+.fam-tree .ft-stack.top .ft-piece .ornament {
+  filter:drop-shadow(0 0 3px #fff09d88) drop-shadow(0 0 10px #ffae3199);
+}
+.fam-tree .ft-piece {position:absolute;inset:0;display:block;border-radius:50%;transition:scale .22s}
+/* Das durchsichtige Rechteck eines vorderen Motivs darf die hinteren nicht verdecken. */
+.fam-tree button.ft-stack:not([data-layers="1"]) .ft-depth-0 {pointer-events:none}
+.fam-tree button.ft-stack:not([data-layers="1"]) .ft-depth-0::after {
+  content:"";position:absolute;inset:20%;border-radius:50%;pointer-events:auto;
+}
+.fam-tree .ft-stack .ft-piece .ornament {
+  width:100%;height:100%;transform:none;filter:none;
+}
+.fam-tree .ft-piece.ft-depth-0 .ornament {filter:drop-shadow(0 1px 1.4px #000b)}
+.fam-tree .ft-piece.ft-snow {inset:15%}
+.fam-tree .ft-piece.ft-star {inset:8%}
+.fam-tree .ft-piece.ft-star .ornament {filter:drop-shadow(0 0 3px #ffb2298f)}
+.fam-tree .ft-piece.ft-snow .ornament {filter:drop-shadow(0 0 2px #85dfff)}
+.fam-tree .ft-depth-0.ft-lissy {inset:-29%}
+.fam-tree .ft-depth-0:is(.ft-dog,.ft-emote,.ft-beer) {inset:-8%}
+.fam-tree .ft-depth-1 {transform:translate(-37%,-32%) scale(.59) rotate(-17deg)}
+.fam-tree .ft-depth-2 {transform:translate(37%,-24%) scale(.57) rotate(17deg)}
+.fam-tree .ft-stack[data-layers="2"] .ft-depth-0 {translate:6% 6%}
+.fam-tree .ft-stack[data-layers="3"] .ft-depth-0 {translate:0 15%}
+.fam-tree .ft-stack:is(:hover,[aria-expanded=true],:focus-visible) {z-index:3}
+.fam-tree button.ft-stack:is(:hover,[aria-expanded=true],:focus-visible) .ft-depth-0 {
+  scale:1.44;filter:drop-shadow(0 0 5px #fff4ad);
+}
+.fam-tree button.ft-stack.top:is(:hover,[aria-expanded=true],:focus-visible) .ft-depth-0 {scale:1.14}
+.fam-tree button.ft-stack:is(:hover,[aria-expanded=true],:focus-visible) .ft-depth-1,
+.fam-tree button.ft-stack:is(:hover,[aria-expanded=true],:focus-visible) .ft-depth-2 {scale:1.45}
+.fam-tree .ft-stack.ft-new {z-index:2}
+.fam-tree .ft-stack.ft-new .ft-depth-0 {animation:ft-arrive 1.4s cubic-bezier(.15,.83,.31,1.08)}
+.fam-tree .ft-stack.ft-new.top .ft-depth-0 {animation-name:ft-crown}
+.fam-tree .ft-burst {animation:ft-wave .8s ease-in-out}
+.fam-tree.ft-finale .ft-stack {animation:ft-dance 3s ease-in-out}
+.fam-tree.ft-finale .ft-stack.top {animation:ft-wave 2.8s ease-in-out}
+.fam-tree.ft-finale .ft-stack:nth-child(3n) {animation-delay:.2s}
+.fam-tree.ft-finale .ft-stack:nth-child(5n) {animation-delay:.4s}
+.fam-tree.ft-finale .ft-bulb,.fam-tree.ft-finale .ft-glint {animation:ft-sparkle 4s ease-in-out!important}
+.fam-tree.ft-quiet *,.fam-tree.ft-quiet *::before,.fam-tree.ft-quiet *::after {animation:none!important;transition:none!important}
+@keyframes ft-light {from{opacity:.52}to{opacity:1}}
+@keyframes ft-twinkle {0%,45%,100%{opacity:0;scale:.35}70%{opacity:1;scale:1.14}}
+@keyframes ft-arrive {0%{scale:0;rotate:-18deg}33%{scale:2.1;rotate:4deg;filter:drop-shadow(0 0 11px #ffdd86)}65%{scale:1.4;rotate:-4deg}100%{scale:1;rotate:0deg}}
+@keyframes ft-crown {0%{scale:.1}45%{scale:1.16;filter:drop-shadow(0 0 18px #ffdd86)}100%{scale:1}}
+@keyframes ft-wave {0%,100%{opacity:1}50%{filter:brightness(1.7) drop-shadow(0 0 8px #fff4a8)}}
+@keyframes ft-dance {0%,100%{rotate:0deg}15%,70%{rotate:-9deg}35%,85%{rotate:9deg}55%{rotate:0deg;filter:brightness(1.26)}}
+@keyframes ft-sparkle {0%,100%{opacity:.6}28%,68%{opacity:1;scale:1.7;box-shadow:0 0 9px 5px #ffedb9,0 0 25px 9px #ffb73d90}}
+.fam-tree #details {width:min(270px,94vw);padding:14px;z-index:7;line-height:1.45}
+.fam-tree #details.ft-peek {pointer-events:none}
+.fam-tree .ft-info {display:flex;align-items:center;gap:12px}
+.fam-tree .ft-info>div:last-child {min-width:0}
+.fam-tree #details .ft-portrait {flex:0 0 58px;min-width:0}
+.fam-tree #details .ft-portrait svg {width:100%;height:auto;aspect-ratio:1}
+.fam-tree #details h3 {margin:0 13px 3px 0;font:600 14px/1.35 Sequel,'Segoe UI',sans-serif;overflow-wrap:anywhere}
+.fam-tree #details p {font-size:13px;overflow-wrap:anywhere}
+.fam-tree #details small,.fam-tree .ft-hint {font-size:12px;line-height:1.45;color:var(--frost,#d5e7ee)}
+.fam-tree .ft-hint {display:block;text-align:center;margin-top:8px}
+.fam-tree #details .history button {width:45px;height:38px}
+.fam-tree #details .history button:not(:disabled):hover {background:#315770}
+@media(prefers-reduced-motion:reduce) {
+  .fam-tree *,.fam-tree *::before,.fam-tree *::after {animation:none!important;transition:none!important}
+}
+
+/* Nur die Offline-Probe hat Schaltflächen für alle Motive. */
+.ft-simulation .guide {padding:20px 16px 13px;width:min(395px,100%)}
+.ft-simulation .guide>p {font-size:11px;line-height:1.55}
+.ft-simulation #tiers {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+.ft-simulation #tiers button {gap:7px;min-height:clamp(43px,5.25vh,57px)}
+.ft-simulation #tiers .ornament {width:29px;height:29px}
+.ft-simulation #tiers button>span {color:inherit;margin:0;font:300 11px/1.35 Sequel,Arial,sans-serif}
+.ft-simulation #tiers button small {display:block;color:var(--gold);font:300 10px/1.4 Sequel,Arial,sans-serif}
+.ft-simulation .volume select,.ft-simulation #empty {font-size:12px;font-weight:300}
+.ft-simulation footer label {font-size:12px;font-weight:300}
+.ft-simulation .note {font-size:10px}
+.ft-simulation .stats {gap:14px}
+.ft-simulation .stats>div+div {padding-left:14px}
+.ft-simulation .stats small {font-size:9px}
+@media(min-width:961px) and (max-width:1260px) {
+  .ft-simulation main {grid-template-columns:28% 37% 35%}
+  .ft-simulation #tiers button>span {font-size:10px}
+  .ft-simulation #tiers .ornament {width:24px;height:24px}
+}
+@media(max-width:960px) {
+  .ft-simulation .guide {width:100%}
+}
+@media(min-width:681px) and (max-width:960px) {
+  .ft-simulation #tiers {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:680px) {
+  .ft-simulation #tiers button>span {font-size:10px}
+  .ft-simulation .brand small {font-size:7px}
+  .ft-simulation .guide {padding:16px 12px}
+  .ft-simulation .actions {font-size:9px}
+  .ft-simulation .time {order:1}
+  .ft-simulation .volume,.ft-simulation #empty {order:2}
+  .ft-simulation footer {padding-bottom:50px}
+  .ft-simulation #tiers button {gap:5px}
+  .ft-simulation #tiers .ornament {width:25px;height:25px}
+  .ft-simulation #tiers {column-gap:7px}
+}
+@media(max-width:410px) {
+  .ft-simulation #tiers button>span {font-size:9px;white-space:normal;overflow-wrap:anywhere}
+  .ft-simulation .volume,.ft-simulation #empty {width:100%}
+  .ft-simulation .stats small {font-size:7.5px}
+}
