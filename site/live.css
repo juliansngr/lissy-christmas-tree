@@ -1,6 +1,6 @@
 html:not(.overlay) body.community {padding:0 clamp(22px,4vw,85px);background-color:#04172e}
 .community header,.wordmark,.outline,.community footer,.browse,.catalog button,#latest,#variants {display:flex;align-items:center}
-.community header {padding:clamp(16px,3vh,36px) 0 0}
+.community header {padding:clamp(10px,1.8vh,22px) 0 0}
 .outline {justify-content:center;gap:10px;padding:12px 17px;border-radius:30px;border:1px solid #d5f1ff40;font-size:12px;background:#08264388;font-weight:350}
 .community main {grid-template-columns:27% 42% 31%;padding:8px 0}
 .community .tree {width:min(99%,max(325px,calc((100svh - 159px)*.60377)))}
@@ -57,7 +57,7 @@ dialog::backdrop {background:#001224bb;backdrop-filter:blur(9px)}
 #variants button {width:46px;padding:5px;border:1px solid var(--line);border-radius:50%;margin-top:16px}
 #variants button[aria-pressed=true] {border-color:var(--gold)}
 @media(min-width:961px) and (max-height:790px) {
-  .community header {padding-top:12px}
+  .community header {padding-top:8px}
   .catalog {padding-block:14px 10px}
   .catalog h2 {margin-bottom:10px}
   .catalog button {min-height:clamp(39px,5.9vh,46px)}
@@ -77,7 +77,7 @@ dialog::backdrop {background:#001224bb;backdrop-filter:blur(9px)}
 }
 @media(max-width:680px){
   html:not(.overlay) body.community {padding:0 4vw}
-  .community header {padding:13px 0 23px}
+  .community header {justify-content:center;padding:8px 0 23px}
   .community .intro {padding:0}
   .community main {grid-template-columns:minmax(0,1fr);row-gap:15px}
   .community h1 {font-size:min(7cqi,32px);margin-bottom:14px}
