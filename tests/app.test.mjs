@@ -44,6 +44,24 @@ async function setup(t){
   return {store,route,read,data,write,login,reopen};
 }
 
+test('Regie nennt bei Alias-Aufrufen nur APP_URL und lehnt fremde Login-Adressen ab',async t=>{
+  const {read,write,login}=await setup(t);
+  const alias='https://baum.example.org';
+  const start=await dispatch(new Request(alias+'/api/admin',{headers:{'x-forwarded-host':'example.net'}}),'admin');
+  assert.equal(start.status,401);
+  assert.equal(start.headers.get('x-fam-admin-origin'),origin);
+  assert.match(start.headers.get('cache-control'),/no-store/);
+  for(const from of [alias,'null','']){
+    const denied=await write('login',user,{origin:from});
+    assert.equal(denied.status,403);
+    assert.equal(denied.headers.get('x-fam-admin-origin'),origin);
+    assert.equal(denied.headers.has('set-cookie'),false);
+  }
+  await login();
+  assert.equal((await read('admin')).headers.get('x-fam-admin-origin'),origin);
+  assert.equal((await read('baum')).headers.has('x-fam-admin-origin'),false);
+});
+
 test('Regie, Herkunftsschutz, Passwort, Nur-Lese-Link und Sitzungsende',async t=>{
   const {read,data,write,login}=await setup(t);
   assert.equal((await read('admin')).status,401);

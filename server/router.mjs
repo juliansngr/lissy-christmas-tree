@@ -12,7 +12,8 @@ export function appOrigin(){
   return parsed.origin;
 }
 async function readAdminBody(req,origin){
-  check(req.headers.get('origin')===origin&&req.headers.get('x-fam')==='1',403,'Diese Anfrage gehört nicht zur Regie.');
+  check(req.headers.get('origin')===origin&&req.headers.get('x-fam')==='1',403,
+    'Die Anmeldeadresse stimmt nicht. Öffne '+origin+'/admin und lade die Seite neu.');
   check(req.headers.get('content-type')?.split(';')[0]==='application/json',415);
   const bytes=await req.arrayBuffer();
   check(bytes.byteLength<=16384,413);
@@ -71,15 +72,18 @@ async function route(req,which,store,origin){
 }
 
 export async function dispatch(req,which,store=database){
-  let res;
+  let res,origin;
   try{
-    res=await route(req,which,store,appOrigin());
+    origin=appOrigin();
+    res=await route(req,which,store,origin);
   }catch(e){
     if(!(e instanceof Problem))console.error('FAM /'+which, e instanceof Error ? e.name : 'Unbekannter Fehler',e.code??'');
     res=Response.json({error:e instanceof Problem?e.message:'Server nicht erreichbar. Konfiguration und Datenbank prüfen.'},{status:e instanceof Problem?e.status:500});
   }
   // Response.redirect liefert unveränderliche Header.
   const headers=new Headers(res.headers);
+  // Schon beim ersten 401 muss die Oberfläche die Adresse für Sitzung und Twitch kennen.
+  if(which==='admin'&&origin)headers.set('X-Fam-Admin-Origin',origin);
   if(!headers.has('Cache-Control'))headers.set('Cache-Control','private, no-store');
   headers.set('Referrer-Policy','no-referrer');
   headers.set('X-Content-Type-Options','nosniff');

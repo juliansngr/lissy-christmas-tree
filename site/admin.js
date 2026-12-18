@@ -125,9 +125,16 @@
     let response, data;
     try {
       response = await fetch('/api/admin'+(term ? '?search='+encodeURIComponent(term) : ''), {
-        ...options, credentials:'same-origin', cache:'no-store',
+        ...options, mode:'same-origin', credentials:'same-origin', referrerPolicy:'same-origin', cache:'no-store',
         signal:AbortSignal.timeout(write ? 45000 : 12000)
       });
+      // Vor dem Anmeldeformular zur konfigurierten Regie wechseln. Keine Formulardaten,
+      // URL-Parameter oder Fragmente von einer anderen Domain mitnehmen.
+      const origin = response.headers.get('X-Fam-Admin-Origin');
+      if (origin && origin !== location.origin) {
+        location.replace(new URL('/admin', origin).href);
+        return null;
+      }
       data = await response.json();
     } catch {
       throw new Error('Keine Antwort von der Regie. Prüfe die Verbindung und den aktuellen Stand.');
@@ -147,7 +154,7 @@
     try {
       const term = searchTerm();
       const next = await request(null,term);
-      if (revision !== token || term !== searchTerm()) return;
+      if (!next || revision !== token || term !== searchTerm()) return;
       const initial = !state;
       if (!next.names || state?.epoch !== next.epoch) clearSearch();
       state = next;
@@ -176,6 +183,7 @@
     $('login-error').hidden = $('manual-error').hidden = true;
     try {
       const result = await request({action, ...payload});
+      if (!result) return false;
       if (action === 'logout') { signedOut(); return true; }
       if (action === 'twitchConnect') {
         const destination = new URL(result.url);
