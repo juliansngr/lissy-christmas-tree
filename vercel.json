@@ -10,7 +10,7 @@
   "crons": [
     {
       "path": "/api/cleanup",
-      "schedule": "17 * * * *"
+      "schedule": "0 3 * * *"
     }
   ],
   "headers": [

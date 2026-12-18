@@ -31,7 +31,7 @@ Der Einrichtungsdialog fragt nach Benutzername und Passwort. Er legt den Passwor
 5. Die Adressen der eigenen Datenschutzerklärung und des Impressums unter `PRIVACY_URL` und `IMPRINT_URL` setzen. Die Community-Seite verlinkt HTTPS-Adressen im Dialog „Über die Aktion & Datenschutz“. Vor Veröffentlichung die Web- und kommerziellen Nutzungsrechte der bereitgestellten Schriften prüfen, insbesondere bei Akira Expanded Demo.
 6. Produktion deployen und `/admin` auf der eingetragenen Domain öffnen. Die Regie muss PostgreSQL als Speicher anzeigen. Änderungen an Vercel-Variablen erfordern ein neues Deployment.
 
-Für den stündlichen [Bereinigungsjob](https://vercel.com/docs/schedules/cron-jobs/usage-and-pricing) ist ein Vercel-Tarif mit stündlicher Ausführung erforderlich, etwa Pro oder Enterprise. Er läuft jeweils um Minute 17 und erwartet `Authorization: Bearer <CRON_SECRET>`. Vercel setzt den Header bei konfiguriertem [CRON_SECRET](https://vercel.com/docs/cron-jobs/manage-cron-jobs). Den Aufruf nach dem ersten Lauf in den Logs prüfen. Bei einem Ausfall bleiben abgelaufene Einträge in der Datenbank, bis die nächste Bereinigung gelingt.
+Vercel ruft `/api/cleanup` einmal täglich auf. Der Zeitplan `0 3 * * *` entspricht dem [Cron-Limit des Hobby-Tarifs](https://vercel.com/docs/schedules/cron-jobs/usage-and-pricing). Vercel kann den Job in diesem Tarif zwischen 03:00 und 03:59 Uhr UTC ausführen. Für die Bereinigung muss [CRON_SECRET](https://vercel.com/docs/cron-jobs/manage-cron-jobs) in der Produktionsumgebung gesetzt sein. Vercel sendet den Wert automatisch als Bearer-Token. Den ersten erfolgreichen Aufruf in den Logs prüfen. Twitch-Zustellungen und die Anzeige des Baums laufen unabhängig davon.
 
 | Variable | Verwendung |
 | --- | --- |
@@ -81,7 +81,7 @@ Die öffentliche Seite zeigt anfangs nur Motive, Stufen und den Verlauf ohne per
 
 Die Namenssuche führt direkt zum Anhänger. Die angezeigte Uhrzeit entspricht der Benachrichtigung in der Zeitzone Europe/Berlin. Anonyme Cheers bleiben anonym. Chattexte und Twitch-Nutzer-IDs der Cheerenden werden nicht gespeichert. Die Regie kann einzelne Namen entfernen oder alle gespeicherten Namen durch Ausschalten der Option löschen. Eine erneute Aktivierung stellt sie nicht wieder her. Aktualisierte Clients übernehmen die Änderung bei der nächsten Synchronisation.
 
-Die API gibt zu einem Cheer bis zu 24 Stunden lang Details aus. Der folgende Stundenlauf entfernt die Einzelereignisse mit Betrag, Zeit, eventuellem Namen und Hash der Zustell-ID. Die Reihenfolge der Motive, Farbvarianten und die Gesamtsumme bleiben bis zum Reset erhalten. Der Detail-Endpunkt liefert keine öffentlich cachebaren Antworten.
+Die API gibt zu einem Cheer bis zu 24 Stunden lang Details aus. Die nächste erfolgreiche Bereinigung löscht die abgelaufenen Einzelereignisse mit Betrag, Zeit, eventuellem Namen und Hash der Zustell-ID aus der Datenbank. Auf Vercel können die Daten dadurch noch ungefähr einen weiteren Tag gespeichert bleiben, bei einem Ausfall auch länger. Die Reihenfolge der Motive, Farbvarianten und die Gesamtsumme bleiben bis zum Reset erhalten. Der Detail-Endpunkt liefert keine öffentlich cachebaren Antworten.
 
 ## Betrieb und Tests
 
