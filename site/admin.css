@@ -96,8 +96,8 @@ label:not(.switch) {display:grid;gap:7px;min-width:0;font-size:13px;font-weight:
   width:min(440px,100%);padding:clamp(23px,4.2vw,42px);
   box-shadow:0 22px 100px #0005,inset 0 1px #ffecfe10;
 }
-.wordmark {display:block;width:106px;height:auto;filter:drop-shadow(0 3px 8px #ae2a532b)}
-.login .wordmark {width:136px;margin:0 auto 18px}
+.wordmark {display:block;width:clamp(38px,5vw,50px);height:auto;filter:drop-shadow(0 2px 8px #ffbd4536)}
+.login .wordmark {width:72px;margin:0 auto 18px}
 .login .eyebrow,.login h1 {text-align:center}
 .login h1 {font-size:clamp(21px,5.9vw,30px);margin:7px 0 30px}
 .login .primary {margin-top:7px;min-height:49px}
@@ -256,7 +256,6 @@ dialog .buttonline {margin-top:6px}
   .buttonline button {min-height:44px}
   .links {gap:15px}
   .links #logout {padding-left:15px}
-  .wordmark {width:82px}
   .stats {margin:17px 0}
   .stats dd {font-size:21px}
   .stats #elapsed {font-size:19px}
@@ -292,7 +291,6 @@ dialog .buttonline {margin-top:6px}
   .recent .row button {font-size:11px;padding:8px}
 }
 @media(max-width:380px) {
-  .wordmark {width:66px}
   .links,.links a,.links button {font-size:10px;gap:7px;white-space:nowrap}
   .links #logout {padding-left:7px}
   .links #logout .icon {display:none}

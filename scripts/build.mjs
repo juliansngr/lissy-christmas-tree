@@ -11,6 +11,9 @@ export async function build(){
     await sharp(source).resize({width,withoutEnlargement:true}).webp({quality:89}).toFile(target);
   }
   await cp('demo/assets/hund.svg','public/assets/hund.svg');
+  const monogram=sharp('demo/assets/lissy-monogramm.png');
+  await monogram.clone().resize(224,224).webp({lossless:true}).toFile('public/assets/lissy-monogramm.webp');
+  await monogram.resize(64,64).png().toFile('public/favicon-lissy.png');
   // Animation und erstes Einzelbild für die Einstellung „Bewegung reduzieren“.
   await sharp('demo/assets/heartz.gif',{animated:true}).webp({lossless:true}).toFile('public/assets/heartz.webp');
   await cp('demo/assets/heartz-still.webp','public/assets/heartz-still.webp');

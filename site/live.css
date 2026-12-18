@@ -1,7 +1,6 @@
 html:not(.overlay) body.community {--pink:#ffb6d2;padding:0 clamp(22px,4vw,85px);background-color:#04172e}
 .community header,.wordmark,.outline,.community footer,.browse,.catalog button,#latest,#variants {display:flex;align-items:center}
 .community header {padding:clamp(16px,3vh,36px) 0 0}
-.wordmark img {width:clamp(98px,10vw,160px);transform:rotate(-5deg);filter:drop-shadow(0 3px 12px #fb659430)}
 .outline {justify-content:center;gap:10px;padding:12px 17px;border-radius:30px;border:1px solid #d5f1ff40;font-size:12px;background:#08264388;font-weight:350}
 .community main {grid-template-columns:27% 42% 31%;padding:8px 0}
 .community .tree {width:min(99%,max(325px,calc((100svh - 159px)*.60377)))}

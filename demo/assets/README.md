@@ -21,6 +21,8 @@ NO CENTRAL TREE, NO objects in foreground, no main subject, no decorations, no p
 
 ## Eigene Vorlagen und Anhänger
 
+`lissy-monogramm.png` ist die mit dem Bildgenerator vergoldete Fassung von `dark.png`. Der Build erzeugt daraus das transparente Logo für die Kopfzeile und das Favicon. Das goldene Medaillon der Baumspitze und der pinke LISSY-Anhänger bleiben eigene Motive.
+
 Die Vorlagen flirt_emote.png, pfeffi.png, samma_emote.png und kacke.png werden im Browser als Anhänger mit Metallfassung bzw. feiner Kette dargestellt. Die Datei heartz_emote.png ist ein GIF mit 25 Bildern. Als `heartz.gif` bleibt sie unverändert, der Build liefert den animierten Anhänger und ein Standbild als WebP aus.
 
 `charms.png` enthält die gelieferten rosa Motive. Die Web-App zeigt die einzelnen Ausschnitte als farbige SVG-Anhänger mit Ösen. `badge.png` ist das gelieferte mehrfarbige L aus 3.png. `lissy.png` ist der gelieferte Schriftzug. `hund.svg` ist das originale Hundemotiv aus Black DOg.svg und wird auf der elfenbeinfarbenen Kugel separat eingeblendet. Dadurch bleiben Kopf und Silhouette unverändert. `../fonts` enthält die gelieferten Schriften Akira Expanded Demo und Sequel 100 Black. Vor Veröffentlichung Nutzungsrechte für Web-Einbettung klären.

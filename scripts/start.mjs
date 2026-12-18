@@ -5,7 +5,7 @@ import {resolve,extname,sep} from 'node:path';
 import {dispatch,appOrigin} from '../server/router.mjs';
 import {store} from '../server/store.mjs';
 import {cleanup} from '../server/events.mjs';
-const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.webp':'image/webp','.svg':'image/svg+xml','.ttf':'font/ttf','.otf':'font/otf'};
+const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.ttf':'font/ttf','.otf':'font/otf'};
 const config=JSON.parse(await readFile('vercel.json','utf8'));
 const origin=appOrigin();
 const port=Number(process.env.PORT||new URL(origin).port||3000);
