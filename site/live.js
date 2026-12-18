@@ -81,11 +81,8 @@
       }
       $('total').textContent=fmt(events.length);
       $('total').nextElementSibling.textContent=events.length===1?'Cheer':'Cheers';
-      const kinds=new Set(events.map(e=>e.tier.icon)).size;
-      $('kinds').textContent=kinds;
-      $('kinds').nextElementSibling.textContent=kinds===1?'Motiv':'Motive';
+      $('kinds').textContent=new Set(events.map(e=>e.tier.icon)).size;
       $('minimum').textContent=fmt(prices[0])+(prices[0]===1?' Bit':' Bits');
-      $('crown').textContent=fmt(prices.at(-1))+' Bits';
       for(const field of ['privacyLink','imprintLink']){
         $(field).hidden=!s[field];
         if(s[field])$(field).href=s[field];
