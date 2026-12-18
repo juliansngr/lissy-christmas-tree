@@ -8,12 +8,12 @@ const {tiers, tierFor, slots, encode, decode, place, examples} = require('../dem
 const cheer = (id, bits=100) => ({id, bits});
 const entries = s => s.branches.flat().concat(s.crown);
 
-test('Alle 20 Motive behalten ihre Position im gespeicherten Layout und die Standardgrenzen', () => {
+test('Alle 21 Motive behalten ihre Position im gespeicherten Layout und die Standardgrenzen', () => {
   const motifs = [
-    [50,'snow'],[100,'bauble'],[150,'heart'],[200,'music'],[250,'star'],[300,'pink'],
-    [350,'planet'],[400,'bolt'],[500,'cane'],[600,'moon'],[750,'beer'],[1000,'royal'],
+    [50,'snow'],[100,'bauble'],[150,'heart'],[200,'music'],[250,'star'],[300,'samma'],
+    [350,'pfeffi'],[400,'bolt'],[450,'cane'],[500,'dog'],[600,'flirt'],[750,'beer'],[1000,'royal'],
     [1500,'badge'],[2000,'emote'],[2500,'snowman'],[3500,'lissy'],[5000,'bell'],
-    [7500,'dog'],[10000,'ice'],[20000,'top']
+    [7500,'heartz'],[10000,'ice'],[20000,'top']
   ];
   assert.deepEqual(tiers.map(t=>[t.bits,t.icon]),motifs);
   for (const [i,t] of tiers.entries()) {
@@ -23,25 +23,35 @@ test('Alle 20 Motive behalten ihre Position im gespeicherten Layout und die Stan
   }
   assert.equal(tierFor(50000).icon,'top');
   assert.equal(tierFor(1500).name,'Lissy-Badge');
-  assert.equal(tierFor(7500).name,'Waschi');
+  assert.equal(tierFor(500).name,'Waschi');
+  assert.equal(tierFor(7500).name,'Regenbogenherz');
+  assert.equal(tierFor(10000).name,'Eiskristall');
+});
+
+test('Regenbogenherz behält die 25 Animationsbilder bei 20 fps', async () => {
+  const {pages, delay, loop, pageHeight} = await sharp(path.resolve(__dirname,'../demo/assets/heartz.gif'), {animated:true}).metadata();
+  assert.equal(pages,25);
+  assert.equal(pageHeight,112);
+  assert.equal(loop,0);
+  assert.deepEqual(delay,Array(25).fill(50));
 });
 
 test('Änderungen an den Schwellen beeinflussen nur neu eingestufte Cheers', () => {
-  const prices = tiers.map(t=>t.icon==='dog'?8000:t.bits);
-  assert.equal(tierFor(7999,prices).icon,'bell');
-  assert.equal(tierFor(8000,prices).icon,'dog');
-  const stored = encode(tierFor(7500),3);
+  const prices = tiers.map(t=>t.icon==='dog'?550:t.bits);
+  assert.equal(tierFor(549,prices).icon,'cane');
+  assert.equal(tierFor(550,prices).icon,'dog');
+  const stored = encode(tierFor(500),3);
   const old = decode(stored,0);
-  const fresh = {...cheer(2,7500),tier:tierFor(7500,prices)};
+  const fresh = {...cheer(2,500),tier:tierFor(500,prices)};
   const state = place([old,fresh]);
-  assert.deepEqual(state.branches.map(stack=>stack[0].tier.icon),['dog','bell']);
+  assert.deepEqual(state.branches.map(stack=>stack[0].tier.icon),['dog','cane']);
 });
 
 test('Ein Zeichen pro Motiv und Variante, auch nach der Übertragung als JSON', () => {
   const variants = tiers.flatMap(tier=>[0,1,2,3].map(color=>({tier,color})));
   const layout = variants.map(({tier,color})=>encode(tier,color)).join('');
-  assert.equal(layout.length,80);
-  assert.equal(new Set(layout).size,80);
+  assert.equal(layout.length,84);
+  assert.equal(new Set(layout).size,84);
   const decoded = Array.from(JSON.parse(JSON.stringify(layout)),decode);
   for(const [i,piece] of decoded.entries()){
     assert.equal(layout.charCodeAt(i),36+i);

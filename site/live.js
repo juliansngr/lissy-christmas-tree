@@ -21,7 +21,7 @@
     $('range').textContent=(prices[active+1]?fmt(prices[active])+' bis '+fmt(prices[active+1]-1):'Ab '+fmt(prices[active]))+' Bits pro Cheer';
     $('where').textContent=(active+1)+' / '+Baum.tiers.length;
     $('variants').replaceChildren();
-    const length=t.icon==='pink'?3:t.icon==='bauble'?4:0;
+    const length=t.icon==='bauble'?4:0;
     for(let i=0;i<length;i++){
       const b=document.createElement('button');
       b.innerHTML=ornament(t.icon,i);

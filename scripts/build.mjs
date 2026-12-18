@@ -4,16 +4,19 @@ import sharp from 'sharp';
 export async function build(){
   await mkdir('public/assets',{recursive:true});
   await cp('demo/fonts','public/fonts',{recursive:true});
-  const widths={tanne:1024,winternacht:1900,bier:256,elfenbein:320,emote:256,'lissy-gold':480,lissy:540,badge:144,charms:1100};
+  const widths={tanne:1024,winternacht:1900,bier:256,elfenbein:320,emote:256,'lissy-gold':480,lissy:540,badge:144,charms:1100,flirt:112,pfeffi:112,samma:112};
   for(const [name,width] of Object.entries(widths)){
     const source='demo/assets/'+name+'.png';
     const target='public/assets/'+name+'.webp';
     await sharp(source).resize({width,withoutEnlargement:true}).webp({quality:89}).toFile(target);
   }
   await cp('demo/assets/hund.svg','public/assets/hund.svg');
+  // Animation und erstes Einzelbild für die Einstellung „Bewegung reduzieren“.
+  await sharp('demo/assets/heartz.gif',{animated:true}).webp({lossless:true}).toFile('public/assets/heartz.webp');
+  await cp('demo/assets/heartz-still.webp','public/assets/heartz-still.webp');
   async function asset(file,name){
     const src=await readFile(file,'utf8');
-    const data=src.replaceAll('overlay.html','probe-overlay').replace(/assets\/([\w-]+)\.png/g,'assets/$1.webp');
+    const data=src.replaceAll('overlay.html','probe-overlay').replace(/assets\/([\w-]+)\.(?:png|gif)/g,'assets/$1.webp');
     await writeFile('public/'+name,data);
   }
   for(const name of await readdir('site'))await asset('site/'+name,name);

@@ -25,18 +25,13 @@
   }
   const arms = Array.from({length:6},(_,i)=>'<path transform="rotate('+i*60+' 50 50)" d="M50 50V7M36 17L50 30L64 17"/>').join('');
   const stick = 'M26 42V31a24 24 0 0 1 48 0V89';
-  // Die acht erhaltenen Motive teilen sich das Originalbild. Ausschnitt, Größe,
+  // Die drei verbleibenden Y2K-Motive teilen sich das Originalbild. Ausschnitt, Größe,
   // Fassung und Reflex sitzen für jede Silhouette an einer eigenen Position.
   const charms = [
     // ID, Bildausschnitt, Farbkanäle, Oberkante, Größe, Fassung, Glanzpunkt
-    ['pink0',21,31,390,[-.65,.82,1],10,91,19,23,45], // Eistürkis
-    ['pink1',440,42,375,[.25,-.48,1],3,98,22,32,34], // Amethyst
-    ['pink2',858,42,380,[1,.50,-.75],9,94,23,23,37], // Champagner
     ['heart',20,445,390,[1,-.60,-.28],5,100,26,22,34], // Rubin
-    ['planet',418,418,418,[-.22,.10,1],6,97,26,37,35], // Saphir
     ['bolt',854,432,390,[1,.08,-1],11,90,20,45,30], // Bernstein
     ['music',11,851,382,[1,-.15,.42],9,97,24,42,33], // Rosé
-    ['moon',425,842,380,[-.76,1,.28],12,89,20,27,42] // Mint
   ];
   function clasp(y) {
     return '<circle cx="50" cy="7.5" r="5.6" fill="none" stroke="#743e13" stroke-width="3.6"/>'+
@@ -55,9 +50,26 @@
       [x,y,w,w].join(' ')+'"><use href="#fam-charms"/></svg></g>'+clasp(cap)+
       '<path transform="translate('+sx+' '+sy+')" fill="#fffef0" d="M0 -7Q.8 -.8 6 0Q.8 .8 0 7Q-.8 .8 -6 0Q-.8 -.8 0 -7"/>');
   }
+  function chain(left,y1,right,y2) {
+    const d='M'+left+' '+y1+'L50 15L'+right+' '+y2;
+    return '<path d="'+d+'" stroke="#8e500a" stroke-width="3.2" fill="none"/>'+
+      '<path d="'+d+'" stroke="url(#gold)" stroke-width="2.6" fill="none"/>'+
+      '<path d="'+d+'" stroke="#fff8d5" stroke-dasharray="1 3" stroke-width="1.4" fill="none"/>'+clasp(19);
+  }
   const pictures =
     '<image id="fam-charms" href="./assets/charms.png" width="1254" height="1254"/>'+
     charms.map(charm).join('')+
+    // Zwei Kettchen laufen vom Mittelring zu den äußeren Buchstaben.
+    svg('pfeffi',chain(13,40,87,40)+'<image href="./assets/pfeffi.png" y="7" width="100" height="100"/>')+
+    svg('samma',chain(16,45,82,47)+'<image href="./assets/samma.png" x="13" y="20" width="74" height="74" transform="rotate(-36 50 57)"/>')+
+    '<clipPath id="flirt-photo"><circle cx="50" cy="57" r="36"/></clipPath>'+
+    svg('flirt',clasp(22)+
+      '<circle cx="50" cy="57" r="42" fill="url(#gold)" stroke="#62360a"/>'+
+      '<circle cx="50" cy="57" r="38" fill="#6c2c06" stroke="#fff4ba" stroke-width="1.4"/>'+
+      '<image href="./assets/flirt.png" clip-path="url(#flirt-photo)" x="14" y="21" width="72" height="72"/>'+
+      '<path d="M22 48 Q25 29 47 26" fill="none" stroke="#fff" stroke-opacity=".46" stroke-linecap="round" stroke-width="3"/>'+
+      '<path d="M73 24L75 31L82 33L75 35L73 42L71 35L64 33L71 31Z" fill="#fff5c8"/>')+
+    svg('heartz',clasp(19)+'<path d="M50 17V34" stroke="#ffc854" stroke-width="3"/>')+
     svg('badge','<image href="./assets/badge.png" x="9" y="16" width="82" height="82"/>'+
       '<circle cx="50" cy="57" r="35.5" fill="none" stroke="url(#gold)" stroke-width="2"/>'+clasp(20))+
     svg('top','<image href="./assets/lissy-gold.png" width="100" height="100"/>')+
@@ -84,7 +96,11 @@
   window.ornament = (icon, color=0) => {
     if(!/^[a-z]+$/.test(icon)) return '';
     const variant = Number(color) & 3;
-    const key = icon==='bauble' ? icon+variant : icon==='pink' ? icon+variant%3 : icon;
-    return '<svg class="ornament" aria-hidden="true" viewBox="0 0 100 100"><use href="#o-'+key+'"/></svg>';
+    const key = icon==='bauble' ? icon+variant : icon;
+    // Die animierte Bilddatei bleibt außerhalb des Symbols, damit auch OBS alle Frames zeichnet.
+    const extra=icon==='heartz'?
+      '<image class="heartz-motion" href="./assets/heartz.gif" x="7" y="14" width="86" height="86"/>'+
+      '<image class="heartz-still" href="./assets/heartz-still.webp" x="7" y="14" width="86" height="86"/>':'';
+    return '<svg class="ornament" aria-hidden="true" viewBox="0 0 100 100"><use href="#o-'+key+'"/>'+extra+'</svg>';
   };
 })();

@@ -1,6 +1,6 @@
 # FAM · Der Weihnachtsbaum im Livestream
 
-> Historischer Entwurf vor der Umsetzung. Die gebaute Version nutzt 180 Plätze mit bis zu drei sichtbaren Anhängern pro Platz, 20 Stufen und eine separate Spitze. Für Betrieb, Datenschutzfunktionen und aktuelle Technik gilt die [Startanleitung](README.md).
+> Historischer Entwurf vor der Umsetzung. Die gebaute Version nutzt 180 Plätze mit bis zu drei sichtbaren Anhängern pro Platz, 21 Stufen einschließlich der goldenen Spitze. Für Betrieb, Datenschutzfunktionen und aktuelle Technik gilt die [Startanleitung](README.md).
 
 Technische Machbarkeitsstudie · 18. Dezember 2026 · 8 Stunden · ab 2.500 Zuschauern
 

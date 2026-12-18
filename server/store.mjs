@@ -10,6 +10,22 @@ export const initial = () => ({
   layout:'',totalBits:0, prices:model.tiers.map(t=>t.bits), twitch:{}
 });
 
+// Vor der Einführung des Regenbogenherzens lag Waschi noch auf Platz 17.
+// Bereits aufgehängte Kugeln bleiben am Ast, auch wenn ihre Stufe jetzt günstiger ist.
+export function upgradeTree(s){
+  if(s.prices.length!==20)return s;
+  const old=s.prices;
+  const middle=Math.floor((old[7]+old[8])/2);
+  s.prices=[...old.slice(0,8),middle,...old.slice(8)];
+  for(let i=1;i<s.prices.length;i++)s.prices[i]=Math.max(s.prices[i],s.prices[i-1]+1);
+  const position=[0,1,2,3,4,5,6,7,8,10,11,12,13,14,15,16,17,9,19,20];
+  s.layout=Array.from(s.layout,c=>{
+    const code=c.charCodeAt(0)-36;
+    return model.encode(model.tiers[position[Math.floor(code/4)]],code%4);
+  }).join('');
+  return s;
+}
+
 const schema=[
   'CREATE TABLE IF NOT EXISTS fam_state (id INTEGER PRIMARY KEY, body TEXT NOT NULL)',
   'CREATE TABLE IF NOT EXISTS fam_events (seq INTEGER PRIMARY KEY, msg TEXT UNIQUE NOT NULL, stamp BIGINT NOT NULL, amount INTEGER NOT NULL, sender TEXT)',
@@ -67,7 +83,7 @@ export function createStore(url,dir='.fam'){
       if(write) await query(postgres?'BEGIN':'BEGIN IMMEDIATE');
       else if(tx)await query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
       const [row]=await query('SELECT body FROM fam_state WHERE id=1'+(write&&postgres?' FOR UPDATE':''));
-      const s=JSON.parse(row.body);
+      const s=upgradeTree(JSON.parse(row.body));
       const result=await fn(s,query);
       if(write){
         if(row.body!==JSON.stringify(s)){

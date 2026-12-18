@@ -5,7 +5,7 @@ import {createHmac} from 'node:crypto';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {passwordHash,random,secret} from '../server/security.mjs';
-import {createStore} from '../server/store.mjs';
+import {createStore,upgradeTree} from '../server/store.mjs';
 import {dispatch} from '../server/router.mjs';
 import {DAY} from '../server/events.mjs';
 import model from '../demo/modell.js';
@@ -137,4 +137,15 @@ test('Signierte Cheers, Pause, anonyme Cheers, Dubletten und Ablauf der Detailda
   assert.equal((await read('cleanup',{authorization:'Bearer '+process.env.CRON_SECRET})).status,200);
   assert.equal((await store.read((s,q)=>q('SELECT seq FROM fam_events'))).length,0);
   assert.equal((await data('baum')).layout.length,2);
+});
+
+test('Umstellung auf 21 Stufen behält Waschi, Zuckerstange, Spitze und Farben am alten Baum',()=>{
+  const prices=model.tiers.filter(t=>t.bits!==450).map(t=>t.bits);
+  const layout=[8,17,18,19].map(i=>String.fromCharCode(36+4*i+2)).join('');
+  const tree=upgradeTree({prices,layout});
+  assert.deepEqual(tree.prices,model.tiers.map(t=>t.bits));
+  const events=Array.from(tree.layout,model.decode);
+  assert.deepEqual(events.map(e=>e.tier.icon),['cane','dog','ice','top']);
+  assert.ok(events.every(e=>e.color===2));
+  assert.equal(upgradeTree(tree).layout,tree.layout);
 });

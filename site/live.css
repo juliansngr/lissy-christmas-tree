@@ -40,7 +40,9 @@ html:not(.overlay) body.community {--pink:#ffb6d2;padding:0 clamp(22px,4vw,85px)
 .catalog .ornament {width:clamp(26px,2.4vw,42px);height:auto;flex-shrink:0}
 .catalog button:hover .ornament {transform:scale(1.18) rotate(-6deg)}
 .catalog button small {display:block;font-size:.92em;font-weight:300;color:var(--gold)}
-.catalog button:last-child {color:var(--gold)}
+.catalog button:last-child {color:var(--gold);grid-column:1/-1;justify-content:center}
+.catalog button:last-child small {display:inline;margin-left:10px}
+.catalog button>span {overflow-wrap:anywhere}
 .catalog button:last-child .ornament {filter:drop-shadow(0 0 6px #ffad478c)}
 .community footer {justify-content:center;flex-wrap:wrap;padding:16px 0 22px;gap:16px;font-size:11px;color:#c9dbe9;font-weight:250;text-align:center}
 .community footer #privacy {flex:1 1 36ch;max-width:75ch;text-wrap:pretty}

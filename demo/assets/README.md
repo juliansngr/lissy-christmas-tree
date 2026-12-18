@@ -21,6 +21,8 @@ NO CENTRAL TREE, NO objects in foreground, no main subject, no decorations, no p
 
 ## Eigene Vorlagen und Anhänger
 
+Die Vorlagen flirt_emote.png, pfeffi.png und samma_emote.png werden im Browser als Anhänger mit Metallfassung bzw. feiner Kette dargestellt. Die Datei heartz_emote.png ist ein GIF mit 25 Bildern. Als `heartz.gif` bleibt sie unverändert, der Build liefert den animierten Anhänger und ein Standbild als WebP aus.
+
 `charms.png` enthält die gelieferten rosa Motive. Die Web-App zeigt die einzelnen Ausschnitte als farbige SVG-Anhänger mit Ösen. `badge.png` ist das gelieferte mehrfarbige L aus 3.png. `lissy.png` ist der gelieferte Schriftzug. `hund.svg` ist das originale Hundemotiv aus Black DOg.svg und wird auf der elfenbeinfarbenen Kugel separat eingeblendet. Dadurch bleiben Kopf und Silhouette unverändert. `../fonts` enthält die gelieferten Schriften Akira Expanded Demo und Sequel 100 Black. Vor Veröffentlichung Nutzungsrechte für Web-Einbettung klären.
 
 Die folgenden vier freigestellten PNGs wurden mit dem integrierten OpenAI-Bildgenerator erzeugt. Die Webversionen erstellt der Build mit Sharp. Die Vorlagen für das goldene L und den Fotoanhänger stammen aus badge_design.png und emote_1.jpg.

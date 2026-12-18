@@ -69,11 +69,12 @@ Jeder einzelne Cheer erzeugt den Anhänger für die höchste erreichte Stufe. Kl
 | 150 | Herz | 1.500 | LISSY-Badge |
 | 200 | Musiknote | 2.000 | Foto-Emote |
 | 250 | Goldstern | 2.500 | Schneemann |
-| 300 | Y2K-Mix | 3.500 | LISSY-Schriftzug |
-| 350 | Saturn | 5.000 | Goldglocke |
-| 400 | Blitz | 7.500 | Waschi |
-| 500 | Zuckerstange | 10.000 | Eiskristall |
-| 600 | Mond | 20.000 | Goldenes L |
+| 300 | Samma | 3.500 | LISSY-Schriftzug |
+| 350 | Pfeffi | 5.000 | Goldglocke |
+| 400 | Blitz | 7.500 | Animiertes Regenbogenherz |
+| 450 | Zuckerstange | 10.000 | Eiskristall |
+| 500 | Waschi | 20.000 | Goldenes L |
+| 600 | Flirt | | |
 
 ## Namen und Moderation
 

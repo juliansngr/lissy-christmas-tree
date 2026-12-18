@@ -3,11 +3,11 @@
   // Die Reihenfolge ist auch das stabile Speicherformat. Preise sind separat einstellbar.
   const tiers = [
     [50,'Schneeflocke','snow'],[100,'Glaskugel','bauble'],[150,'Herz','heart'],
-    [200,'Musiknote','music'],[250,'Goldstern','star'],[300,'Y2K-Mix','pink'],
-    [350,'Saturn','planet'],[400,'Blitz','bolt'],[500,'Zuckerstange','cane'],
-    [600,'Mond','moon'],[750,'Bierkugel','beer'],[1000,'Festtagskugel','royal'],
+    [200,'Musiknote','music'],[250,'Goldstern','star'],[300,'Samma','samma'],
+    [350,'Pfeffi','pfeffi'],[400,'Blitz','bolt'],[450,'Zuckerstange','cane'],[500,'Waschi','dog'],
+    [600,'Flirt','flirt'],[750,'Bierkugel','beer'],[1000,'Festtagskugel','royal'],
     [1500,'Lissy-Badge','badge'],[2000,'Emote','emote'],[2500,'Schneemann','snowman'],
-    [3500,'LISSY','lissy'],[5000,'Goldglocke','bell'],[7500,'Waschi','dog'],
+    [3500,'LISSY','lissy'],[5000,'Goldglocke','bell'],[7500,'Regenbogenherz','heartz'],
     [10000,'Eiskristall','ice'],[20000,'Goldenes L','top']
   ].map(([bits,name,icon],index)=>({bits,name,icon,index}));
   const tierFor = (bits,prices) => tiers.findLast(t => bits >= (prices?.[t.index]??t.bits));
@@ -79,7 +79,7 @@
     const ends = ['Fee','Held','Fuchs','Hase','Keks','Herz','Eule','Wirbel','Wind','Bär','Luchs','Licht','Glanz','Maus','Punsch','Flöckchen'];
     return Array.from({length:n}, (_, i) => {
       const r = random();
-      const rank = [.17,.41,.49,.56,.64,.69,.73,.77,.82,.85,.89,.92,.94,.955,.968,.977,.986,.995,1].findIndex(x => x > r);
+      const rank = [.17,.41,.49,.56,.64,.69,.73,.77,.79,.82,.85,.89,.92,.94,.955,.968,.977,.986,.995,1].findIndex(x => x > r);
       const bits = n >= 500 && (i === n*.7 || (n === 2000 && i === 1850)) ? 20000 : tiers[rank].bits;
       const name = i % 17 === 0 ? 'Anonym' : starts[i%starts.length] + ends[Math.floor(random()*ends.length)] + (i % 7 === 0 ? i%100 : '');
       return {id:'m'+i, sec:Math.floor((i+1)*duration/(n+1)), bits, name, color:Math.floor(random()*4)};

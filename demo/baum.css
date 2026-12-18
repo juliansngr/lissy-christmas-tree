@@ -48,8 +48,15 @@ svg.ornament {width:100%;height:100%;display:block;overflow:visible;pointer-even
 .fam-tree .ft-piece.ft-star {inset:8%}
 .fam-tree .ft-piece.ft-star .ornament {filter:drop-shadow(0 0 3px #ffb2298f)}
 .fam-tree .ft-piece.ft-snow .ornament {filter:drop-shadow(0 0 2px #85dfff)}
-.fam-tree .ft-depth-0.ft-lissy {inset:-29%}
-.fam-tree .ft-depth-0:is(.ft-dog,.ft-emote,.ft-beer,.ft-badge) {inset:-8%}
+.fam-tree .ft-depth-0:is(.ft-lissy,.ft-pfeffi,.ft-samma) {inset:-29%}
+.fam-tree .ft-depth-0:is(.ft-dog,.ft-emote,.ft-beer,.ft-badge,.ft-flirt,.ft-heartz) {inset:-8%}
+.heartz-still {display:none}
+.ft-quiet .heartz-still {display:inline}
+.ft-quiet .heartz-motion {display:none}
+@media(prefers-reduced-motion:reduce) {
+  .heartz-still {display:inline}
+  .heartz-motion {display:none}
+}
 .fam-tree .ft-depth-1 {transform:translate(-37%,-32%) scale(.59) rotate(-17deg)}
 .fam-tree .ft-depth-2 {transform:translate(37%,-24%) scale(.57) rotate(17deg)}
 .fam-tree .ft-stack[data-layers="2"] .ft-depth-0 {translate:6% 6%}
@@ -100,8 +107,12 @@ svg.ornament {width:100%;height:100%;display:block;overflow:visible;pointer-even
 .ft-simulation #tiers {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
 .ft-simulation #tiers button {gap:7px;min-height:clamp(43px,5.25vh,57px)}
 .ft-simulation #tiers .ornament {width:29px;height:29px}
-.ft-simulation #tiers button>span {color:inherit;margin:0;font:300 11px/1.35 Sequel,Arial,sans-serif}
+.ft-simulation #tiers button>span {color:inherit;margin:0;font:300 11px/1.35 Sequel,Arial,sans-serif;white-space:normal;overflow-wrap:anywhere}
 .ft-simulation #tiers button small {display:block;color:var(--gold);font:300 10px/1.4 Sequel,Arial,sans-serif}
+@media(max-width:680px),(min-width:961px) {
+  .ft-simulation #tiers button:last-child {grid-column:1/-1;justify-content:center}
+  .ft-simulation #tiers button:last-child small {display:inline;margin-left:10px}
+}
 .ft-simulation .volume select,.ft-simulation #empty {font-size:12px;font-weight:300}
 .ft-simulation footer label {font-size:12px;font-weight:300}
 .ft-simulation .note {font-size:10px}
